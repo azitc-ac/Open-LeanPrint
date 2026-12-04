@@ -31,7 +31,7 @@
 
 .PARAMETER CertificateSubject
     Sign using a certificate already in your store, by subject (e.g.
-    "CN=Alexander Zarenko"). Preferred over -CertificatePath: the private key
+    "CN=Your Name"). Preferred over -CertificatePath: the private key
     never leaves the store and no password has to exist anywhere.
 
 .PARAMETER CertificatePassword
@@ -44,7 +44,7 @@
     Path of the .msix to write. Default: dist\OpenLeanPrint-<runtime>.msix
 
 .EXAMPLE
-    .\Build-Msix.ps1 -CertificatePath certs\Alexander-Zarenko.pfx -CertificatePassword "…"
+    .\Build-Msix.ps1 -CertificatePath certs\Your-Name.pfx -CertificatePassword "…"
 #>
 [CmdletBinding()]
 param(

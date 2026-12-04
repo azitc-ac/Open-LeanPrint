@@ -6,9 +6,8 @@ name: Release
 #
 #   1. A release built here comes from a commit anyone can check out, with a
 #      toolchain anyone can read, instead of from whatever happened to be
-#      installed on one machine. That has already cost this project an
-#      afternoon once, when a locally built package turned out to be hours
-#      older than the change it was supposed to carry.
+#      installed on one machine - so a package always carries the change it
+#      claims to carry.
 #   2. SignPath Foundation - which is where the publicly trusted certificate is
 #      meant to come from - will not sign an artifact somebody uploads. It signs
 #      artifacts produced by a build system it trusts, fetched from the workflow
@@ -71,10 +70,8 @@ jobs:
       # SignPath reads its input from here. Keep the name stable: a signing
       # request names the artifact it wants.
       #
-      # This step warns that it targets Node 20. v5 is the current release and
-      # warns just the same - it is GitHub's own action lagging behind their
-      # runner, and the run is forced onto Node 24 regardless. Nothing to fix
-      # here; do not go chasing it again.
+      # A warning about the Node version of this action comes from the action
+      # itself; the runner uses its current Node regardless.
       - name: Upload the package
         uses: actions/upload-artifact@v5
         with:
@@ -93,12 +90,9 @@ jobs:
       # this workflow has to change - which is the point of building unsigned.
       # ---------------------------------------------------------------------
 
-# Nothing is attached to the release yet, and that is deliberate.
-#
-# There used to be a job here that uploaded these packages to the release the
-# tag belongs to. The first time it ran on a real tag it did exactly what it was
-# told: it replaced the locally signed packages with these unsigned ones, and the
-# release briefly offered downloads that Windows would refuse to vouch for.
+# Nothing is attached to the release yet, and that is deliberate: attaching
+# these packages would replace the signed ones on the release with unsigned
+# ones, which Windows would refuse to vouch for.
 #
 # Unsigned is right for the build and wrong for the release, and until SignPath
 # closes that gap the two cannot be the same file. So releases are still built

@@ -4,9 +4,9 @@
 
 .DESCRIPTION
     The virtual printer only works while something is listening on the loopback
-    IPP port. Leaving that to the desktop app meant the printer was broken
-    whenever the app was not running - including right after installing, and
-    after anyone quit it from the tray. A printer should work because it exists.
+    IPP port. Leaving that to the desktop app would break the printer whenever
+    the app is not running - including right after installing, and after
+    anyone quits it from the tray. A printer should work because it exists.
 
     So the listener runs as a Windows service: starts with the machine, needs
     nobody logged in, and writes captured jobs to a machine-wide folder the app
@@ -14,8 +14,8 @@
 
     Registration goes through New-Service rather than sc.exe. sc.exe wants its
     arguments as "key= value" pairs and gets a binary path that contains quotes,
-    spaces and a switch; passing that through PowerShell produced exit code 1639
-    (invalid command line). The cmdlet takes the path as a parameter and does
+    spaces and a switch; passing that through PowerShell fails with exit code
+    1639 (invalid command line). The cmdlet takes the path as a parameter and does
     its own quoting.
 #>
 [CmdletBinding()]

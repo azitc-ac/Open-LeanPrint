@@ -21,11 +21,11 @@
 
 .PARAMETER CertificateSubject
     Sign the installer with this certificate from your store, e.g.
-    "CN=Alexander Zarenko". Unsigned installers make Windows SmartScreen
+    "CN=Your Name". Unsigned installers make Windows SmartScreen
     complain, so this is worth doing even for your own machines.
 
 .EXAMPLE
-    .\Build-Installer.ps1 -CertificateSubject "CN=Alexander Zarenko"
+    .\Build-Installer.ps1 -CertificateSubject "CN=Your Name"
 #>
 [CmdletBinding()]
 param(
@@ -51,8 +51,8 @@ if (-not $Output) { $Output = Join-Path $repo "dist" }
 # without this leaves the old binaries in place and the new code never runs.
 # Days-then-minutes keeps it rising, and both parts stay inside the 16 bits a
 # version field allows. TimeSpan.Days truncates; [int] on TotalDays would round,
-# which made an evening build and the next morning share a day number - and the
-# morning one then lost the comparison it was supposed to win.
+# so an evening build and the next morning's could share a day number and the
+# newer one would lose the comparison.
 $now = (Get-Date).ToUniversalTime()
 $stamp = "{0}.{1}" -f ($now - [datetime]"2026-01-01").Days, ($now.Hour * 60 + $now.Minute)
 
@@ -139,9 +139,6 @@ if ($CertificateSubject) {
 # --- 5. keep the file on this machine ----------------------------------------
 # dist\ often sits inside OneDrive. Pinning costs one line and removes any
 # question about whether the bytes are actually here when the installer runs.
-# It is a precaution, not a fix for a diagnosed fault: a package in a synced
-# folder once failed to open and then installed fine from the same folder,
-# which fits "launched while it was still being written" at least as well.
 & attrib.exe +P -U $target 2>$null
 $attributes = (Get-Item $target).Attributes
 if ($attributes -band 0x00400000) {   # FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS

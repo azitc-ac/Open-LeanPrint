@@ -7,16 +7,14 @@
     pages, one above the other - which is what 2-up produces and the shortest
     way to say "several pages on one sheet".
 
-    It used to carry a 2x3 grid of pages. Six little rectangles are legible on a
-    256-pixel tile and mush together at 16, which is the size that matters most:
-    the notification area. Two pages survive being small, and the fold keeps it
-    from being a generic square.
+    16 pixels is the size that matters most: the notification area. Two pages
+    survive being small where a finer grid would mush together, and the fold
+    keeps it from being a generic square.
 
     Solid shape, cut-out pages, no outlines. A filled silhouette is what stays
     readable when Windows scales it down and puts it next to the clock.
 
-    Checked in because the previous icon was drawn once by hand and left no way
-    to make it again.
+    Generating every size from one script keeps the icon reproducible.
 
 .EXAMPLE
     .\New-Icon.ps1

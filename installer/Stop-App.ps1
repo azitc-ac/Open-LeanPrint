@@ -3,11 +3,11 @@
     Asks a running Open-LeanPrint to stop, before its files are removed.
 
 .DESCRIPTION
-    Uninstalling while the app was running had three visible consequences: the
-    Restart Manager asked the user to close applications, the removal took about
-    two minutes, and the tray icon stayed on screen afterwards. The last one is
-    the tell - the notification area only drops an icon when its owner takes it
-    away, and a process that is terminated never gets the chance.
+    Uninstalling while the app is running would make the Restart Manager ask
+    the user to close applications, slow the removal down, and leave the tray
+    icon on screen afterwards - the notification area only drops an icon when
+    its owner takes it away, and a process that is terminated never gets the
+    chance.
 
     So the app is asked rather than killed. It waits on a named event and shuts
     down through its normal exit path, which disposes the tray icon. Killing is
@@ -30,7 +30,7 @@ function Write-Log([string]$message) {
 
 try {
     # Which session this runs in decides whether a Local\ event reaches the app,
-    # so record it: a quiet failure here is exactly what cost a round trip before.
+    # so record it: otherwise a quiet failure here cannot be diagnosed.
     Write-Log "Stopping the app. User: $env:USERNAME, session: $((Get-Process -Id $PID).SessionId)."
 
     $running = @(Get-Process -Name OpenLeanPrint -ErrorAction SilentlyContinue)
