@@ -141,8 +141,8 @@ public partial class MainWindow : Window
 
         // Said out loud rather than left to be noticed: nothing here needs
         // administrator rights, and a window with a file dialog that has them is
-        // a way to reach the whole machine as administrator. It happened once,
-        // because the installer started the app and handed it its own token.
+        // a way to reach the whole machine as administrator - for example when
+        // an installer starts the app and hands it its own token.
         if (App.RunningElevated)
             Loaded += (_, _) => StatusText.Text =
                 "Running as administrator. Nothing here needs that - close it and start it normally.";
@@ -350,7 +350,7 @@ public partial class MainWindow : Window
             {
                 // Jobs already lying in the folder count too. The capture service
                 // runs whether or not this app does, so anything printed while it
-                // was closed is waiting there - and passing those over looked
+                // was closed is waiting there - and passing those over would look
                 // exactly like a printer that swallows everything. LastCollectedUtc
                 // is what keeps a job from being shown twice.
                 var watcher = new CapturedFolderWatcher(folder);
@@ -680,7 +680,7 @@ public partial class MainWindow : Window
         }
 
         // The box is meant to show the layout in force; without this the buttons
-        // changed the layout and left it reading whatever it said before.
+        // would change the layout and leave it showing a stale value.
         ShowGrid();
 
         _sheetIndex = 0;
@@ -705,8 +705,8 @@ public partial class MainWindow : Window
 
         // Only the buttons, deliberately: rewriting the box here would rewrite
         // it under the caret. Typing "2x3" passes through "2", which parses as a
-        // count of two - the box became "1x2" after the first keystroke and the
-        // rest of what you typed landed after it.
+        // count of two - the box would become "1x2" after the first keystroke and
+        // the rest of what you typed would land after it.
         HighlightPresets();
 
         _sheetIndex = 0;
@@ -1072,9 +1072,8 @@ public partial class MainWindow : Window
     /// <para>
     /// Something has to be listening - but it does not have to be this app. On
     /// an installed machine the Windows service owns the port, and insisting on
-    /// hosting it here meant the button did nothing whatsoever: our own listener
-    /// could not start, so the code returned before it ever asked for the
-    /// printer. No elevation prompt, no printer, no explanation.
+    /// hosting it here would make the button do nothing: our own listener could
+    /// not start, so the code would return before it ever asked for the printer.
     /// </para>
     /// </summary>
     private void CreatePrinter()
@@ -1118,8 +1117,8 @@ public partial class MainWindow : Window
     /// </para>
     /// <para>
     /// Both the question and the answer are logged. An unexplained elevation
-    /// prompt is alarming, and one turned up once from a copy left running in
-    /// the background, with nothing anywhere recording that it had asked.
+    /// prompt is alarming, for example from a copy left running in the
+    /// background, so there has to be a record that it asked.
     /// </para>
     /// </summary>
     private void OfferPrinterSetup(AppSettings settings)
@@ -1148,10 +1147,10 @@ public partial class MainWindow : Window
             : "Set up virtual printer…";
 
     /// <summary>
-    /// Turns the preview to the first sheet carrying a job. Selecting one in the
-    /// pool otherwise had no visible effect at all, which made the list look
-    /// decorative - with several jobs pooled, "where did mine end up?" is the
-    /// question it should answer.
+    /// Turns the preview to the first sheet carrying a job. Without it, selecting
+    /// one in the pool would have no visible effect, which would make the list
+    /// look decorative - with several jobs pooled, "where did mine end up?" is
+    /// the question it should answer.
     /// </summary>
     private void ShowSheetOf(int jobIndex)
     {
@@ -1221,8 +1220,8 @@ public partial class MainWindow : Window
                 JobName = _jobs.Count == 1 ? $"Open-LeanPrint - {_jobs[0].Name}" : "Open-LeanPrint",
             }));
             // Reporting the duplex mode that was applied, not the one that was
-            // asked for: they differ when the printer cannot do it, and until
-            // this said so there was no way to tell from inside the app.
+            // asked for: they differ when the printer cannot do it, and the user
+            // has no other way to tell from inside the app.
             string sides = report.DuplexUnsupported
                 ? " This printer cannot print two-sided, so it went out single-sided."
                 : report.Duplex switch

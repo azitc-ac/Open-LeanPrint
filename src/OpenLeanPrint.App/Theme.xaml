@@ -13,9 +13,9 @@
     <!--
         Deliberately no Foreground here. WPF draws a button's text with a
         TextBlock of its own, and an implicit style with an explicit Foreground
-        beats anything the button inherits - so a pressed preset was white text
-        on blue in the template and black text on blue on screen. Text colour
-        comes from the window, and controls that need something else say so.
+        beats anything the button inherits - a pressed preset would show black
+        text on blue although its template asks for white. Text colour comes from
+        the window, and controls that need something else say so.
     -->
     <Style TargetType="TextBlock">
         <Setter Property="VerticalAlignment" Value="Center"/>
@@ -88,8 +88,8 @@
 
     <!--
         A job in the pool is a card: white, framed, sitting on the quieter panel
-        behind it. As plain rows on the same white as their container they had no
-        edges at all, and a list of three jobs read as one block of text.
+        behind it. Plain rows on the same white as their container would have no
+        edges at all, and a list of three jobs would read as one block of text.
     -->
     <Style x:Key="JobCard" TargetType="ListBoxItem">
         <Setter Property="Margin" Value="2,0,2,6"/>

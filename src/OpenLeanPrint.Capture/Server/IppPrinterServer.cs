@@ -230,10 +230,10 @@ public sealed class IppPrinterServer : IDisposable
         p.Add(new IppAttribute("orientation-requested-default", IppTag.Enum, 3)); // portrait
         p.Add(new IppAttribute("orientation-requested-supported", IppTag.Enum, 3, 4)); // portrait, landscape
         // Colour, because this printer does not print anything: it hands the
-        // document on to a real one. Advertising monochrome made Windows convert
-        // every job to greyscale on the way in, and a colour document arrived
-        // already grey - the loss happens before the file reaches us and cannot
-        // be undone afterwards.
+        // document on to a real one. Advertising monochrome would make Windows
+        // convert every job to greyscale on the way in, so a colour document would
+        // arrive already grey - the loss happens before the file reaches us and
+        // cannot be undone afterwards.
         p.Add(new IppAttribute("color-supported", IppTag.Boolean, true));
         p.Add(new IppAttribute("print-color-mode-default", IppTag.Keyword, "color"));
         p.Add(new IppAttribute("print-color-mode-supported", IppTag.Keyword, "color", "monochrome"));
@@ -388,8 +388,7 @@ public sealed class IppPrinterServer : IDisposable
     /// Everything the client asked for arrives with Create-Job; Send-Document
     /// carries the bytes and little else. So what is wanted has to be kept here
     /// until the document is complete - reading it off the Send-Document request
-    /// finds nothing, which is exactly how a measurement of two-sided printing
-    /// came back empty and looked like the print path had asked for nothing.
+    /// finds nothing, and the job would look as if it had asked for nothing.
     /// </para>
     /// </summary>
     private sealed class PendingJob

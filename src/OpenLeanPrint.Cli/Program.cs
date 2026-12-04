@@ -288,5 +288,5 @@ static void PrintUsage()
     Console.WriteLine("  openleanprint impose captured/job-0002.pdf out-4up.pdf --nup 2x2 --paper A4 --margin 8 --gutter 6");
     Console.WriteLine("  openleanprint impose report.pdf booklet.pdf --booklet --paper A4");
     Console.WriteLine("  openleanprint print out-4up.pdf --printer \"Microsoft Print to PDF\" --out proof.pdf");
-    Console.WriteLine("  openleanprint watch captured --nup 2x2 --paper A4 --margin 8 --printer \"Brother MFC-9332CDW Printer\"");
+    Console.WriteLine("  openleanprint watch captured --nup 2x2 --paper A4 --margin 8 --printer \"Office Printer\"");
 }

@@ -9,8 +9,8 @@ namespace OpenLeanPrint.Capture;
 /// <para>
 /// The folder is a hand-over, not an archive: the service writes a job, the app
 /// picks it up, and after that the file is only worth keeping in case the app
-/// never got to it. Nothing used to remove them, so it grew with every page
-/// anyone ever printed - in a folder nobody looks at.
+/// never got to it. Without housekeeping it would grow with every page anyone
+/// ever printed - in a folder nobody looks at.
 /// </para>
 /// </summary>
 public static class CapturedFolder
@@ -120,10 +120,9 @@ public static class CapturedFolder
     /// Without this, whether you can delete your own captured jobs depends on
     /// who happened to create the folder first: <c>C:\ProgramData</c> grants
     /// Users read and create but not delete, so files written by the service
-    /// (LocalSystem) cannot be removed by the person who printed them. Measured,
-    /// not assumed - on one machine the folder had been created by the app and
-    /// everything was deletable, which is exactly the kind of accident that
-    /// hides a problem.
+    /// (LocalSystem) cannot be removed by the person who printed them. If the app
+    /// happened to create the folder first, everything would be deletable, which
+    /// would only hide the problem.
     /// </para>
     /// <para>
     /// The trade-off is the one already noted for this folder: it is shared, so

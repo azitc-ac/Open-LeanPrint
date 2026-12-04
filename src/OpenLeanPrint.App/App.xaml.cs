@@ -123,8 +123,7 @@ public partial class App : Application
     /// <para>
     /// It exists because "the app is not running" is otherwise an unanswerable
     /// question: whether the installer ever started it, under which account and
-    /// in which session, cannot be reconstructed after the fact. That cost a
-    /// round trip once.
+    /// in which session, cannot be reconstructed after the fact.
     /// </para>
     /// </summary>
     internal static void Log(string message)

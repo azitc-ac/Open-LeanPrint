@@ -8,9 +8,8 @@ namespace OpenLeanPrint.App;
 
 /// <summary>
 /// Runs the loopback IPP service inside the app, so an installed copy can
-/// capture print jobs on its own. Before this existed, capturing meant running
-/// a separate console host from a source checkout — which an installed package
-/// has no way to do.
+/// capture print jobs on its own, without a separate console host from a
+/// source checkout.
 /// <para>
 /// Captured jobs are written to <see cref="CaptureLocations.DefaultFolder"/>,
 /// exactly where the console host writes them, so both routes look identical to

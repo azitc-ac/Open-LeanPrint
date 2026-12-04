@@ -10,9 +10,8 @@ namespace OpenLeanPrint.Capture.Host;
 /// machine is running, so the virtual printer works without anybody being
 /// logged in and without the desktop app running.
 /// <para>
-/// It keeps a plain text log next to the captured jobs. A service that fails
-/// silently is impossible to diagnose, and this project has already paid for
-/// that lesson once.
+/// It keeps a plain text log next to the captured jobs, because a service that
+/// fails silently is impossible to diagnose.
 /// </para>
 /// </summary>
 internal sealed class CaptureServiceWorker : BackgroundService
@@ -25,8 +24,8 @@ internal sealed class CaptureServiceWorker : BackgroundService
     protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
         Directory.CreateDirectory(_settings.OutputFolder);
-        // Which build is running should never again be a matter of comparing
-        // file hashes by hand.
+        // Log the build, so which binary is running can be read off the log
+        // rather than worked out from the files.
         string build = System.Diagnostics.FileVersionInfo
             .GetVersionInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).FileVersion ?? "unknown";
         Log($"Starting build {build} on port {_settings.Port}, writing to {_settings.OutputFolder}");
@@ -99,8 +98,8 @@ internal sealed class CaptureServiceWorker : BackgroundService
 
     /// <summary>
     /// Keeps the folder from growing without bound. Captured jobs are a
-    /// hand-over to the app, and nothing removed them before - so the folder
-    /// grew with every page anyone printed, somewhere nobody looks.
+    /// hand-over to the app; without pruning the folder would grow with every
+    /// page anyone printed, somewhere nobody looks.
     /// </summary>
     private void Prune()
     {
