@@ -47,8 +47,8 @@ Job pool (several PDFs)  ─►  OpenLeanPrint.Core imposition
 
 WPF ships with the .NET SDK, runs natively on **ARM64** with no extra runtime to
 install, and needs no MSIX to start — so the app runs the moment it is built.
-(WinUI 3 was the original plan; it would have meant installing the Windows App
-SDK runtime first. MSIX packaging works either way — see below.)
+(WinUI 3 would mean installing the Windows App SDK runtime first. MSIX
+packaging works either way — see below.)
 
 WPF does need the Windows Desktop SDK, which does not exist on Linux, so the app
 is **not** part of `OpenLeanPrint.sln` — that solution stays buildable and
@@ -132,8 +132,8 @@ and it needs no administrator rights.
 # once: a signing certificate (self-signed is fine for your own machines)
 .\scripts\New-SigningCertificate.ps1
 
-# then, per architecture:
-.\scripts\Build-Msix.ps1 -CertificateSubject "CN=Alexander Zarenko" -Version 0.1.0.0
+# then, per architecture (the subject must equal the manifest's Publisher):
+.\scripts\Build-Msix.ps1 -CertificateSubject "CN=Your Name" -Version 0.1.0.0
 ```
 
 Without `-Password` the certificate's private key stays in
@@ -146,14 +146,14 @@ self-contained build. Installing it takes two steps, the first of which needs an
 elevated PowerShell **once per machine**:
 
 ```powershell
-Import-Certificate -FilePath certs\Alexander-Zarenko.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+Import-Certificate -FilePath certs\Your-Name.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
 Add-AppxPackage <path>\OpenLeanPrint-win-arm64.msix
 ```
 
 `-Output` puts the package wherever you want it.
 
-Verified: the package builds, signs, and carries the expected identity
-(`AlexanderZarenko.OpenLeanPrint`, 1.0.0.0, arm64, 494 files). Its signature
+Verified: the package builds, signs, and carries the identity from
+`packaging/AppxManifest.xml` (1.0.0.0, arm64). Its signature
 reports `UntrustedRoot` until that certificate is imported — which is the
 correct behaviour for a self-signed certificate, not a packaging fault. The
 package was not installed during verification, since trusting a certificate

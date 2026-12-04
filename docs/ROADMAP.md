@@ -72,7 +72,7 @@ in the desktop app (see [M4-APP.md](M4-APP.md)).
   "Microsoft Print to PDF" comes back pixel-for-pixel like the imposed input,
   A4 stays A4, and multi-sheet jobs advance correctly. Full round trip
   capture → impose → print confirmed. See [M3-PRINT.md](M3-PRINT.md).
-- ◑ A 4-up sheet was also printed to the **physical Brother** queue and the
+- ◑ A 4-up sheet was also printed to a **physical printer** queue and the
   spooler reported it complete (1/1 page, A4) — but the paper has not been
   looked at yet, so the printed layout is unconfirmed.
 - ✅ `watch <folder>`: imposes (and optionally prints) every new PDF dropped into
@@ -105,8 +105,8 @@ visual check on paper still open).
   makeappx/signtool from a NuGet package rather than an SDK install.
 - ✅ The app hosts the IPP capture service itself, so an installed copy needs
   no console host.
-- ▶ A publicly trusted certificate, so the package installs for people who are
-  not you (see [M4-APP.md](M4-APP.md)) — SignPath Foundation is the intended
+- ▶ A publicly trusted certificate, so the package installs without
+  trusting a self-signed certificate first (see [M4-APP.md](M4-APP.md)) — SignPath Foundation is the intended
   route for an open-source project.
 
 ## ◑ M5 — Polish & parity

@@ -122,8 +122,8 @@ Everything the app does is scriptable:
 ```powershell
 openleanprint impose report.pdf out.pdf --nup 2x2 --paper A4 --margin 8 --gutter 6
 openleanprint impose report.pdf book.pdf --booklet --pages 1-16
-openleanprint print out.pdf --printer "Brother MFC-9332CDW Printer" --duplex short
-openleanprint watch --nup 2x2 --printer "Brother MFC-9332CDW Printer"   # hands-free
+openleanprint print out.pdf --printer "Office Printer" --duplex short
+openleanprint watch --nup 2x2 --printer "Office Printer"   # hands-free
 ```
 
 `watch` is the one that changes your day: print from any application, and a

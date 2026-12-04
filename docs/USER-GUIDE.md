@@ -47,9 +47,8 @@ any time.
 ### Unattended deployment
 
 The .msi works when deployed silently as SYSTEM — Intune, SCCM, a scheduled
-task — and creates the printer there too. That was measured, not assumed:
-`msiexec /i … /qn` started from a SYSTEM context installed the app and the
-printer without anyone logged in to help.
+task — and creates the printer there too: `msiexec /i … /qn` started from a
+SYSTEM context installs the app and the printer without anyone logged in.
 
 One implementation detail matters if you repackage this: the printer is created
 from a custom action with `Impersonate="yes"`. Without it, the action runs
@@ -195,7 +194,7 @@ was collecting.
 The workflow with no window at all — print from anywhere, get an imposed sheet:
 
 ```powershell
-openleanprint watch --nup 2x2 --paper A4 --printer "Brother MFC-9332CDW Printer"
+openleanprint watch --nup 2x2 --paper A4 --printer "Office Printer"
 ```
 
 With no folder given it watches wherever the capture host writes. Every new PDF

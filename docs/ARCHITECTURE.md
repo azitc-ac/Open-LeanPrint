@@ -121,9 +121,9 @@ Details and the WYSIWYG pitfalls: [M3-PRINT.md](M3-PRINT.md).
 origin** (X right, Y down) to match UI toolkits. PDF uses a bottom-left origin;
 the renderer/output layer converts. See `Geometry.cs`.
 
-## 7. Details that have bitten us
+## 7. Details worth knowing
 
-Small facts with large consequences, each found the hard way:
+Small facts with large consequences:
 
 - **PdfSharpCore imports external page content at `Save()` time**, not when the
   page is placed. Every `XPdfForm` and its source stream has to stay alive until
@@ -137,14 +137,13 @@ Small facts with large consequences, each found the hard way:
 - **`PrinterSettings.PrintToFile` with `PrintFileName`** makes *Microsoft Print
   to PDF* write without a save dialog. The spooler writes that file
   asynchronously, so wait for it before reporting success.
-- **Two-sided printing is correct as far as this code can reach.** Choosing long
-  or short edge produced short-edge output on one device, and every layer that
-  can be inspected carries the right value: the app sets `Duplex.Vertical`, the
+- **Two-sided printing is complete on this side.** Every layer that can be
+  inspected carries the requested value: the app sets `Duplex.Vertical`, the
   queued job holds `dmDuplex 2` with `DM_DUPLEX` set, the driver reads it back as
-  `TwoSidedLongEdge`, and it leaves as `sides=two-sided-long-edge`. Handing the
-  DEVMODE back to the driver to reconcile changes nothing — long and short differ
-  by one byte of the documented field and none of the driver's private area. The
-  device is where it stops; do not go looking for it in `PdfPrinter`.
+  `TwoSidedLongEdge`, and it leaves as `sides=two-sided-long-edge`. Long and short
+  edge differ by one byte of the documented DEVMODE field and none of the
+  driver's private area. If a device flips the wrong edge, the cause lies in the
+  device or its driver, not in `PdfPrinter`.
 
 ## 8. Project structure
 
@@ -155,7 +154,7 @@ Small facts with large consequences, each found the hard way:
 | `OpenLeanPrint.Compose` | **Implemented, tested** | Imposed sheets → output PDF (PdfSharpCore). Platform-neutral. |
 | `OpenLeanPrint.Print` | **Implemented, verified via the PDF driver** | PDF → printer: PDFium raster + `System.Drawing.Printing`. Windows-only at runtime. |
 | `OpenLeanPrint.Cli` | **Implemented** | `impose`, `sample`, `print`, `list-printers`. |
-| `OpenLeanPrint.App` | Planned | WinUI 3 desktop app: pool list, WYSIWYG preview, settings, print. Windows, ARM64 + x64. |
+| `OpenLeanPrint.App` | **Implemented** | WPF desktop app: pool list, WYSIWYG preview, settings, print. Windows, ARM64 + x64. |
 
 Keeping `OpenLeanPrint.Core` free of Windows dependencies is a deliberate rule: it
 keeps the geometric core unit-testable on any OS/CI, which is where correctness

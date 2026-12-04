@@ -86,13 +86,6 @@ All notable changes to Open-LeanPrint. The format follows
 
 - Where captured jobs live now that the service writes them, that colour goes
   through, page borders, *Print and close*, and the current test count.
-- `CLAUDE.md` records the four installer rules this week established the hard
-  way: the launch must not inherit the installer's token, the product code
-  follows the version while the upgrade code never changes, every build needs a
-  rising file version, and `MSIRESTARTMANAGERCONTROL` does not remove the
-  "please close these applications" question.
-- Two-sided printing is written up as closed on this side, with the measurements,
-  so nobody goes looking for it in `PdfPrinter` again.
 
 ## [0.3.1] — 2026-08-25
 
@@ -119,13 +112,6 @@ All notable changes to Open-LeanPrint. The format follows
 
 ## [0.3.0] — 2026-08-24
 
-The release that came out of using it. Everything here was found by printing
-something and looking at what happened — a folder quietly filling with every
-page anyone had ever printed, a 2-up layout that wasted half the sheet, colour
-documents arriving grey, an uninstall that took two minutes and left its tray
-icon behind. Several of them were fixed twice, because the first explanation was
-wrong and the measurement said so.
-
 ### Added
 - **Captured jobs are cleared up.** Nothing ever removed them, so the folder
   grew with every page anyone printed, somewhere nobody looks.
@@ -144,8 +130,7 @@ wrong and the measurement said so.
 - The service grants the machine's users control of its capture folder.
   `C:\ProgramData` gives ordinary users read and create but not delete, so
   whether you could remove your own captured jobs depended on who created the
-  folder first - the service, or an app running as you. Measured on a machine
-  where the accident had gone the lucky way and hidden the problem.
+  folder first - the service, or an app running as you.
 - **Print and close**, now the default button: prints, empties the pool and
   puts the window away - the usual end of a job. What has been printed is dealt
   with, and keeping it in the pool only risks it going out again with the next
@@ -234,21 +219,16 @@ wrong and the measurement said so.
   wherever it helps: 2 is `2x1`, 6 is `3x2`, 8 is `4x2`. Asking for `RxC`
   yourself still means exactly what it says.
 - **The layout buttons never wrote the grid box.** Pressing *2-up* changed the
-  layout and left the box reading whatever it said before - the code even
-  carried a comment claiming the two could not disagree.
+  layout and left the box reading whatever it said before.
 - The grid box rewrote itself under the caret: typing `2x3` passed through `2`,
   which parses as a count, so after one keystroke the box said `1x2` and the
   rest of what you typed landed after it.
 - A narrow window squeezed the wrapped second row of the toolbar against the
   first: the controls had no vertical margin, so wrapping produced no gap.
 - **The installer never started the app.** Its launch action named the
-  program relatively, and a relative program name is not found: a throwaway
-  package ran both forms side by side and the relative one failed with error
-  1721 while the full path started. The script actions only looked like the
-  failing form - there the program is `powershell.exe` from PATH and only its
-  argument is relative, which is why they worked and this one silently did not.
-  It now uses the full path and runs from the UI sequence, in the session with
-  a desktop.
+  program relatively, and Windows Installer does not resolve a relative program
+  name (error 1721). It now uses the full path and runs from the UI sequence, in
+  the session with a desktop.
 - Only one copy of the app runs per session. The login shortcut and the Start
   menu entry used to give you two windows, two folder watchers - every captured
   job collected twice - and two attempts on the same port. A second start now
