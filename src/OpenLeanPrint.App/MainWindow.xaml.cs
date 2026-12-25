@@ -63,6 +63,7 @@ public partial class MainWindow : Window
     private readonly CaptureService _service = new();
     private bool _suppressPagesEdit;
     private bool _suppressGridEdit;
+    private bool _suppressProfile;
     private bool _printerSetupOffered;
 
     private bool _showOnCapture = true;
@@ -372,7 +373,8 @@ public partial class MainWindow : Window
             }
             catch (Exception ex)
             {
-                StatusText.Text = Strings.Format("CannotWatch", folder, ErrorText.For(ex));
+                App.Log($"cannot watch {folder}: {ex.GetType().Name}: {ex.Message}");
+                StatusText.Text = Strings.Format("CannotWatch", folder);
             }
         }
 
@@ -590,7 +592,7 @@ public partial class MainWindow : Window
     private void RestoreJobPages_Click(object sender, RoutedEventArgs e)
     {
         if (JobList.SelectedItem is not JobItem job) return;
-        if (job.Pages.IsAll && job.Rotations.Count == 0) return;
+        if (job.Pages.IsAll && job.PagesProblem is null && job.Rotations.Count == 0) return;
 
         job.Pages = PageSelection.All;
         job.Rotations.Clear();
@@ -648,17 +650,16 @@ public partial class MainWindow : Window
 
         ShowSheetOf(JobList.SelectedIndex);
         UpdateControls();
-        // An entry that made no sense went with the job it was typed for.
-        if (_problem is not null) _ = RefreshAsync();
     }
 
     /// <summary>Writes the selected job's pages into the box without it counting as an edit.</summary>
     private void ShowPages()
     {
         _suppressPagesEdit = true;
-        PagesBox.Text = JobList.SelectedItem is JobItem job && !job.Pages.IsAll ? job.Pages.ToString() : string.Empty;
+        var job = JobList.SelectedItem as JobItem;
+        PagesBox.Text = job?.PagesText ?? string.Empty;
         _suppressPagesEdit = false;
-        Mark(PagesBox, valid: true);
+        Mark(PagesBox, job?.PagesProblem is null);
     }
 
     /// <summary>Applies the "Pages" box to the selected job, e.g. 1-4,7 or 3-.</summary>
@@ -669,11 +670,8 @@ public partial class MainWindow : Window
 
         // What does not make sense is explained by the refresh - and never
         // silently prints the wrong pages.
-        if (InputCheck.Pages(PagesBox.Text, job.Name, job.PageCount, out var selection) is null)
-        {
-            job.Pages = selection;
-            _sheetIndex = 0;
-        }
+        job.EnterPages(PagesBox.Text);
+        _sheetIndex = 0;
         _debounce.Stop();
         _debounce.Start();
     }
@@ -760,8 +758,10 @@ public partial class MainWindow : Window
 
     private void Duplex_Changed(object sender, SelectionChangedEventArgs e)
     {
-        // The status says so when the choice does not suit a booklet.
-        if (IsLoaded) UpdateControls();
+        if (!IsLoaded) return;
+        // The status says how much paper that takes and whether it suits a booklet.
+        ReleaseChangedProfile();
+        UpdateControls();
     }
 
     private void SelectDuplex(DuplexMode mode) =>
@@ -789,11 +789,9 @@ public partial class MainWindow : Window
         Mark(GutterBox, gutter);
         if (gutter) _gutterMm = gutterMm;
 
-        // A job whose pages were all removed shows "0" there, which nobody typed.
-        string? pages = JobList.SelectedItem is JobItem job && PagesBox.Text != job.Pages.ToString()
-            ? InputCheck.Pages(PagesBox.Text, job.Name, job.PageCount, out _)
-            : null;
-        Mark(PagesBox, pages is null);
+        // Every job, not only the selected one: all of them are printed.
+        string? pages = _jobs.Select(job => job.PagesProblem).FirstOrDefault(problem => problem is not null);
+        Mark(PagesBox, (JobList.SelectedItem as JobItem)?.PagesProblem is null);
 
         return !grid ? Strings.Get("ErrorGrid")
             : !margin ? Strings.Format("ErrorMillimetres", Strings.Get("Margin"))
@@ -821,6 +819,7 @@ public partial class MainWindow : Window
         _work = cancellation;
         var token = cancellation.Token;
 
+        ReleaseChangedProfile();
         _problem = CheckInput();
         if (_problem is not null)
         {
@@ -1042,8 +1041,10 @@ public partial class MainWindow : Window
     /// <summary>Applying a saved layout: one selection instead of five settings.</summary>
     private void Profile_Selected(object sender, SelectionChangedEventArgs e)
     {
-        if (!IsLoaded || ProfileBox.SelectedItem is not LayoutProfile profile) return;
+        if (!IsLoaded || _suppressProfile || ProfileBox.SelectedItem is not LayoutProfile profile) return;
 
+        // Half applied it differs from itself, which would let go of it again.
+        _suppressProfile = true;
         _booklet = profile.Booklet;
         _rows = Math.Max(1, profile.Rows);
         _columns = Math.Max(1, profile.Columns);
@@ -1056,6 +1057,7 @@ public partial class MainWindow : Window
             DuplexBox.SelectedItem = DuplexChoices.FirstOrDefault(choice => choice.Mode == duplex) ?? DuplexChoices[0];
 
         CheckMatchingPreset();
+        _suppressProfile = false;
         _sheetIndex = 0;
         _debounce.Stop();
         _ = RefreshAsync();
@@ -1077,36 +1079,62 @@ public partial class MainWindow : Window
             return;
         }
 
-        var profile = new LayoutProfile
-        {
-            Name = name,
-            Rows = _rows,
-            Columns = _columns,
-            Booklet = _booklet,
-            Paper = (string)PaperBox.SelectedItem,
-            MarginMm = MarginMm(),
-            Gutter = GutterPoints(),
-            PageBorders = BorderToggle.IsChecked == true,
-            Watermark = string.IsNullOrWhiteSpace(WatermarkBox.Text) ? null : WatermarkBox.Text.Trim(),
-            Duplex = SelectedDuplex().ToString(),
-        };
+        var profile = CurrentLayout(name);
 
         // Saving under an existing name replaces it, which is what "Save" means
         // everywhere else.
-        int existing = _profiles.ToList().FindIndex(p =>
-            string.Equals(p.Name, name, StringComparison.CurrentCultureIgnoreCase));
+        int existing = ProfileIndex(name);
+        // These settings are in force already; applying them again would only
+        // replace the confirmation below with the usual summary.
+        _suppressProfile = true;
         if (existing >= 0) _profiles[existing] = profile;
         else _profiles.Add(profile);
-
         ProfileBox.SelectedItem = profile;
+        _suppressProfile = false;
         StatusText.Text = Strings.Format("ProfileSaved", name);
+    }
+
+    private int ProfileIndex(string name) => _profiles.ToList().FindIndex(p =>
+        string.Equals(p.Name, name, StringComparison.CurrentCultureIgnoreCase));
+
+    private LayoutProfile CurrentLayout(string name) => new()
+    {
+        Name = name,
+        Rows = _rows,
+        Columns = _columns,
+        Booklet = _booklet,
+        Paper = (string)PaperBox.SelectedItem,
+        MarginMm = MarginMm(),
+        Gutter = GutterPoints(),
+        PageBorders = BorderToggle.IsChecked == true,
+        Watermark = string.IsNullOrWhiteSpace(WatermarkBox.Text) ? null : WatermarkBox.Text.Trim(),
+        Duplex = SelectedDuplex().ToString(),
+    };
+
+    /// <summary>
+    /// Lets go of the selected profile once the settings differ from it, so
+    /// that choosing it again brings it back - a box does not report choosing
+    /// what is already selected. The name stays for saving the change.
+    /// </summary>
+    private void ReleaseChangedProfile()
+    {
+        if (_suppressProfile || ProfileBox.SelectedItem is not LayoutProfile profile || profile == CurrentLayout(profile.Name)) return;
+
+        string name = ProfileBox.Text;
+        _suppressProfile = true;
+        ProfileBox.SelectedItem = null;
+        ProfileBox.Text = name;
+        _suppressProfile = false;
     }
 
     private void DeleteProfile_Click(object sender, RoutedEventArgs e)
     {
-        if (ProfileBox.SelectedItem is not LayoutProfile profile) return;
+        // By name: after a change to the settings nothing is selected any more.
+        int index = ProfileIndex(ProfileBox.Text.Trim());
+        if (index < 0) return;
 
-        _profiles.Remove(profile);
+        var profile = _profiles[index];
+        _profiles.RemoveAt(index);
         ProfileBox.Text = string.Empty;
         StatusText.Text = Strings.Format("ProfileDeleted", profile.Name);
     }
@@ -1410,8 +1438,10 @@ public partial class MainWindow : Window
             : Enumerable.Range(1, job.PageCount).Count(job.Pages.Includes));
         string pool = $"{Strings.Count("Jobs", _jobs.Count)} · {Strings.Count("Pages", pages)}";
         StatusText.Text = hasSheets
-            ? $"{pool} → {Strings.Count("Sheets", _sheetCount)} · {LayoutDescription()}"
+            ? $"{pool} → {PaperText.For(_sheetCount, SelectedDuplex())} · {LayoutDescription()}"
             : pool;
+        if (hasSheets && _booklet && PaperText.EmptyBookletPages(pages) is > 0 and var empty)
+            StatusText.Text += Environment.NewLine + Strings.Count("BookletEmpty", empty, pages + empty);
         if (hasSheets && !BookletSides.Suits(_booklet, SelectedDuplex()))
             StatusText.Text += Environment.NewLine + Strings.Format("BookletSidesHint", Strings.Get("DuplexShort"));
     }

@@ -63,7 +63,7 @@
   <data name="RunningElevated" xml:space="preserve"><value>Running as administrator. Nothing here needs that - close it and start it normally.</value></data>
   <data name="StillCollectingTitle" xml:space="preserve"><value>Still collecting</value></data>
   <data name="StillCollecting" xml:space="preserve"><value>The pool is empty and Open-LeanPrint keeps collecting. Double-click the tray icon to bring it back.</value></data>
-  <data name="CannotWatch" xml:space="preserve"><value>Could not watch {0}: {1}</value></data>
+  <data name="CannotWatch" xml:space="preserve"><value>Print jobs from other programs cannot be collected right now, because the folder {0} is not accessible. PDFs can still be added.</value></data>
   <data name="Listening" xml:space="preserve"><value>Listening for print jobs on port {0}.</value></data>
   <data name="CollectingFromService" xml:space="preserve"><value>Collecting jobs from the Open-LeanPrint service.</value></data>
   <data name="PortInUse" xml:space="preserve"><value>Port {0} is in use by something else; watching the capture folders.</value></data>
@@ -120,7 +120,7 @@ Windows will ask for administrator rights once - creating a printer queue requir
   <data name="TrayShow" xml:space="preserve"><value>Show Open-LeanPrint</value></data>
   <data name="TrayPopUp" xml:space="preserve"><value>Show the window when a job arrives</value></data>
   <data name="TrayExit" xml:space="preserve"><value>Exit</value></data>
-  <data name="ErrorNoRoom" xml:space="preserve"><value>Margin and gutter leave no room for the pages on this sheet. Choose smaller values.</value></data>
+  <data name="ErrorNoRoom" xml:space="preserve"><value>Margin, gutter and the number of pages leave no room on this sheet. Choose smaller values.</value></data>
   <data name="ErrorNoPages" xml:space="preserve"><value>The page selection left no pages to print.</value></data>
   <data name="ErrorEmptyPdf" xml:space="preserve"><value>The PDF contains no pages.</value></data>
   <data name="ErrorPrinterGone" xml:space="preserve"><value>The printer is no longer installed. Choose another one.</value></data>
@@ -132,8 +132,15 @@ Windows will ask for administrator rights once - creating a printer queue requir
   <data name="GridBooklet" xml:space="preserve"><value>2-up</value></data>
   <data name="ErrorGrid" xml:space="preserve"><value>The grid is not clear. Type rows x columns, such as 2x3, or just a count like 6.</value></data>
   <data name="ErrorMillimetres" xml:space="preserve"><value>“{0}” needs a number in millimetres, such as 8 or 8.5.</value></data>
-  <data name="ErrorPages" xml:space="preserve"><value>The page selection is not clear. Type numbers such as 1-4,7 or 3- (from page 3), or leave it empty for all pages.</value></data>
+  <data name="ErrorPages" xml:space="preserve"><value>The page selection for {0} is not clear. Type numbers such as 1-4,7 or 3- (from page 3), or leave it empty for all pages.</value></data>
   <data name="ErrorPagesMissing_One" xml:space="preserve"><value>{1} has only {0} page. Please change the selection in “Pages”.</value></data>
   <data name="ErrorPagesMissing_Other" xml:space="preserve"><value>{1} has only {0} pages. Please change the selection in “Pages”.</value></data>
   <data name="BookletSidesHint" xml:space="preserve"><value>To fold this into a booklet, choose “{0}” under Sides.</value></data>
+  <data name="PagesUnclear" xml:space="preserve"><value>pages unclear</value></data>
+  <data name="PaperSingle_One" xml:space="preserve"><value>{0} sheet, single-sided</value></data>
+  <data name="PaperSingle_Other" xml:space="preserve"><value>{0} sheets, single-sided</value></data>
+  <data name="PaperDouble_One" xml:space="preserve"><value>{0} sheet, both sides</value></data>
+  <data name="PaperDouble_Other" xml:space="preserve"><value>{0} sheets, both sides</value></data>
+  <data name="BookletEmpty_One" xml:space="preserve"><value>The booklet has {1} pages; {0} of them stays empty.</value></data>
+  <data name="BookletEmpty_Other" xml:space="preserve"><value>The booklet has {1} pages; {0} of them stay empty.</value></data>
 </root>

@@ -31,7 +31,8 @@ public sealed class PageSelection
     public static bool TryParse(string? text, out PageSelection selection)
     {
         selection = All;
-        string trimmed = text?.Trim() ?? string.Empty;
+        // Word turns "1-4" into a longer dash; it is still the same range.
+        string trimmed = text?.Trim().Replace('–', '-').Replace('—', '-').Replace('−', '-') ?? string.Empty;
         if (trimmed.Length == 0 || trimmed.Equals("all", StringComparison.OrdinalIgnoreCase)) return true;
 
         var ranges = new List<(int From, int To)>();

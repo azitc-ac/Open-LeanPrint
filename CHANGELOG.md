@@ -19,6 +19,8 @@ All notable changes to Open-LeanPrint. The format follows
 - The status text has a line of its own above the buttons. Next to them, longer
   messages were cut off, among them the reason why there is no sheet.
 - Labels stay with their box when the toolbar wraps.
+- The status counts sheets of paper when the sides are chosen in the app, and
+  says when a booklet ends in empty pages.
 - Choosing **Booklet** also chooses two-sided printing over the short edge, and
   leaving it brings the earlier choice back. If the sides are changed to
   something a booklet cannot be folded from, the status says so.
@@ -30,6 +32,10 @@ All notable changes to Open-LeanPrint. The format follows
 - Entries that make no sense are explained and nothing is printed until they are
   put right. A margin of "abc" silently meant no margin, a page the document
   does not have silently dropped it, and a wrong grid just turned red.
+- Typing the name of a saved profile applied it, so saving changed settings under
+  that name saved the old ones. Choosing a profile again after a change now
+  brings it back.
+- Page ranges with the longer dash Word writes ("1–4") are understood.
 - "8.5" in the margin was read as 85 where the decimal separator is a comma.
 - The watermark was cut off at the edges of the sheet.
 - Pressing Enter right after an edit printed the sheet from before it.

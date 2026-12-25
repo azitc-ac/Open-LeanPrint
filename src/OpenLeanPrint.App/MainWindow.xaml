@@ -74,7 +74,9 @@
 
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{l:Loc Profile}" Style="{StaticResource Label}" Margin="0,0,6,0"/>
-                    <ComboBox x:Name="ProfileBox" Width="150" IsEditable="True"
+                    <!-- No text search: typing a name that exists would select it, and
+                         with that undo the very settings about to be saved under it. -->
+                    <ComboBox x:Name="ProfileBox" Width="150" IsEditable="True" IsTextSearchEnabled="False"
                               SelectionChanged="Profile_Selected"
                               ToolTip="{l:Loc ProfileTip}"/>
                     <Button x:Name="SaveProfileButton" Content="{l:Loc Save}" Click="SaveProfile_Click" Margin="6,0,0,0"/>

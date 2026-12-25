@@ -1,4 +1,8 @@
 using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Xml.Linq;
+using OpenLeanPrint.Core;
 using OpenLeanPrint.Print;
 using Xunit;
 
@@ -42,6 +46,7 @@ public class InputTests
     [InlineData("", true)]
     [InlineData("1-5", true)]
     [InlineData("3-", true)]
+    [InlineData("1–2", true)]   // the dash Word makes of it
     [InlineData("99", false)]
     [InlineData("2-99", false)]
     [InlineData("6-", false)]
@@ -53,6 +58,54 @@ public class InputTests
 
         Assert.Equal(fine, problem is null);
         if (text.Contains("99")) { Assert.Contains("Rechnung.pdf", problem); Assert.Contains("5", problem); }
+    }
+
+    [Fact]
+    public void Pages_that_make_no_sense_stay_a_problem_until_corrected()
+    {
+        var job = new JobItem { FilePath = "Protokoll.pdf", Pdf = Array.Empty<byte>(), PageCount = 5 };
+
+        job.EnterPages("1 bis 2");
+        // Selecting another job and coming back reads it from here again.
+        Assert.Equal("1 bis 2", job.PagesText);
+        Assert.Contains("Protokoll.pdf", job.PagesProblem);
+
+        job.EnterPages("1-2");
+        Assert.Null(job.PagesProblem);
+        Assert.Equal("1-2", job.PagesText);
+
+        job.EnterPages("99");
+        job.Pages = PageSelection.All;
+        Assert.Null(job.PagesProblem);
+        Assert.Equal(string.Empty, job.PagesText);
+    }
+
+    [Theory]
+    [InlineData(3, DuplexMode.Simplex, "3")]
+    [InlineData(3, DuplexMode.LongEdge, "2")]
+    [InlineData(6, DuplexMode.ShortEdge, "3")]
+    [InlineData(3, DuplexMode.Default, "3")]
+    public void Paper_is_counted_in_sheets(int printedSides, DuplexMode sides, string sheets) =>
+        Assert.StartsWith(sheets + " ", PaperText.For(printedSides, sides));
+
+    [Theory]
+    [InlineData(8, 0)]
+    [InlineData(9, 3)]
+    [InlineData(10, 2)]
+    [InlineData(11, 1)]
+    public void A_booklet_is_filled_up_to_a_multiple_of_four(int pages, int empty) =>
+        Assert.Equal(empty, PaperText.EmptyBookletPages(pages));
+
+    /// <summary>With it, typing an existing name selects it and undoes the settings about to be saved.</summary>
+    [Fact]
+    public void Typing_a_profile_name_does_not_apply_it()
+    {
+        string app = typeof(InputTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .Single(a => a.Key == "AppSources").Value!;
+        var box = XDocument.Load(Path.Combine(app, "MainWindow.xaml")).Descendants()
+            .Single(e => e.Attributes().Any(a => a.Name.LocalName == "Name" && a.Value == "ProfileBox"));
+
+        Assert.Equal("False", (string?)box.Attribute("IsTextSearchEnabled"));
     }
 
     [Fact]

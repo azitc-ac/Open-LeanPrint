@@ -27,7 +27,7 @@ internal static class InputCheck
     /// <summary>What is wrong with a page selection for this document, or null.</summary>
     public static string? Pages(string text, string document, int pageCount, out PageSelection selection)
     {
-        if (!PageSelection.TryParse(text, out selection)) return Strings.Get("ErrorPages");
+        if (!PageSelection.TryParse(text, out selection)) return Strings.Format("ErrorPages", document);
         return selection.FitsInto(pageCount) ? null : Strings.Count("ErrorPagesMissing", pageCount, document);
     }
 }

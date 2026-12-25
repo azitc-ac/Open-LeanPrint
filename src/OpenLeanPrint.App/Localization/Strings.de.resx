@@ -49,7 +49,7 @@
   <data name="PagesTip" xml:space="preserve"><value>Welche Seiten des ausgewählten Dokuments gedruckt werden, zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle.</value></data>
   <data name="MoveUpTip" xml:space="preserve"><value>Dokument nach oben</value></data>
   <data name="MoveDownTip" xml:space="preserve"><value>Dokument nach unten</value></data>
-  <data name="Clear" xml:space="preserve"><value>Leeren</value></data>
+  <data name="Clear" xml:space="preserve"><value>Liste leeren</value></data>
   <data name="RemoveFromPool" xml:space="preserve"><value>Aus der Liste entfernen</value></data>
   <data name="PrintAllPages" xml:space="preserve"><value>Alle Seiten dieses Dokuments drucken</value></data>
   <data name="EmptyPool" xml:space="preserve"><value>Liste leeren</value></data>
@@ -65,7 +65,7 @@ Oder „Aus anderen Programmen übernehmen“ einschalten und zum Beispiel in Wo
   <data name="RunningElevated" xml:space="preserve"><value>Das Programm läuft als Administrator. Das ist nicht nötig – bitte schließen und normal starten.</value></data>
   <data name="StillCollectingTitle" xml:space="preserve"><value>Open-LeanPrint läuft weiter</value></data>
   <data name="StillCollecting" xml:space="preserve"><value>Die Liste ist leer. Neue Dokumente aus anderen Programmen werden weiter übernommen. Ein Doppelklick auf das Symbol neben der Uhr öffnet das Fenster wieder.</value></data>
-  <data name="CannotWatch" xml:space="preserve"><value>{0} kann nicht überwacht werden: {1}</value></data>
+  <data name="CannotWatch" xml:space="preserve"><value>Das Übernehmen aus anderen Programmen klappt gerade nicht, weil der Ordner {0} nicht erreichbar ist. PDF-Dateien lassen sich weiter hinzufügen.</value></data>
   <data name="Listening" xml:space="preserve"><value>Bereit: Dokumente aus anderen Programmen werden übernommen (Port {0}).</value></data>
   <data name="CollectingFromService" xml:space="preserve"><value>Bereit: Dokumente aus anderen Programmen werden übernommen.</value></data>
   <data name="PortInUse" xml:space="preserve"><value>Port {0} wird von einem anderen Programm benutzt. Übernommen wird nur, was im Ordner für Druckaufträge ankommt.</value></data>
@@ -119,12 +119,12 @@ Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt e
   <data name="Pages_Other" xml:space="preserve"><value>{0} Seiten</value></data>
   <data name="Sheets_One" xml:space="preserve"><value>{0} Blattseite</value></data>
   <data name="Sheets_Other" xml:space="preserve"><value>{0} Blattseiten</value></data>
-  <data name="Printing" xml:space="preserve"><value>gedruckt: Seite {0}</value></data>
+  <data name="Printing" xml:space="preserve"><value>nur Seite {0}</value></data>
   <data name="Turned" xml:space="preserve"><value>{0} gedreht</value></data>
   <data name="TrayShow" xml:space="preserve"><value>Open-LeanPrint anzeigen</value></data>
   <data name="TrayPopUp" xml:space="preserve"><value>Fenster bei neuem Dokument öffnen</value></data>
   <data name="TrayExit" xml:space="preserve"><value>Beenden</value></data>
-  <data name="ErrorNoRoom" xml:space="preserve"><value>Rand und Seitenabstand lassen auf dem Blatt keinen Platz für die Seiten. Bitte kleinere Werte eingeben.</value></data>
+  <data name="ErrorNoRoom" xml:space="preserve"><value>So passt es nicht auf das Blatt. Bitte weniger Seiten je Blatt, einen kleineren Rand oder einen kleineren Seitenabstand wählen.</value></data>
   <data name="ErrorNoPages" xml:space="preserve"><value>Mit dieser Seitenauswahl bleibt nichts zu drucken übrig.</value></data>
   <data name="ErrorEmptyPdf" xml:space="preserve"><value>Das PDF enthält keine Seiten.</value></data>
   <data name="ErrorPrinterGone" xml:space="preserve"><value>Der Drucker ist nicht mehr vorhanden. Bitte einen anderen auswählen.</value></data>
@@ -136,8 +136,15 @@ Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt e
   <data name="GridBooklet" xml:space="preserve"><value>1x2</value></data>
   <data name="ErrorGrid" xml:space="preserve"><value>Die Angabe bei „Zeilen x Spalten“ passt nicht. Richtig ist zum Beispiel 2x3 oder nur eine Anzahl wie 6.</value></data>
   <data name="ErrorMillimetres" xml:space="preserve"><value>Bei „{0}“ bitte eine Zahl in Millimetern eingeben, zum Beispiel 8 oder 8,5.</value></data>
-  <data name="ErrorPages" xml:space="preserve"><value>Die Angabe bei „Seiten“ passt nicht. Richtig ist zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle Seiten.</value></data>
+  <data name="ErrorPages" xml:space="preserve"><value>Die Seitenangabe für {0} passt nicht. Richtig ist zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle Seiten.</value></data>
   <data name="ErrorPagesMissing_One" xml:space="preserve"><value>{1} hat nur {0} Seite. Bitte die Angabe bei „Seiten“ ändern.</value></data>
   <data name="ErrorPagesMissing_Other" xml:space="preserve"><value>{1} hat nur {0} Seiten. Bitte die Angabe bei „Seiten“ ändern.</value></data>
   <data name="BookletSidesHint" xml:space="preserve"><value>Damit sich die Broschüre richtig falten lässt, bei „Druckart“ bitte „{0}“ wählen.</value></data>
+  <data name="PagesUnclear" xml:space="preserve"><value>Seitenangabe passt nicht</value></data>
+  <data name="PaperSingle_One" xml:space="preserve"><value>{0} Blatt, einseitig</value></data>
+  <data name="PaperSingle_Other" xml:space="preserve"><value>{0} Blatt, einseitig</value></data>
+  <data name="PaperDouble_One" xml:space="preserve"><value>{0} Blatt, vorn und hinten</value></data>
+  <data name="PaperDouble_Other" xml:space="preserve"><value>{0} Blatt, vorn und hinten</value></data>
+  <data name="BookletEmpty_One" xml:space="preserve"><value>Das Heft hat {1} Seiten, {0} davon bleibt leer.</value></data>
+  <data name="BookletEmpty_Other" xml:space="preserve"><value>Das Heft hat {1} Seiten, {0} davon bleiben leer.</value></data>
 </root>

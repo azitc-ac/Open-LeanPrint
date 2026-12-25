@@ -11,6 +11,27 @@ namespace OpenLeanPrint.App;
 public sealed class JobItem : INotifyPropertyChanged
 {
     private PageSelection _pages = PageSelection.All;
+    private string? _rejectedPages;
+
+    /// <summary>
+    /// Takes over what was typed for this job. What makes no sense is kept as
+    /// it is and stands in the way of printing until it is corrected - also
+    /// after another job was selected, or this one would go out with pages
+    /// nobody asked for.
+    /// </summary>
+    public void EnterPages(string text)
+    {
+        if (InputCheck.Pages(text, Name, PageCount, out var selection) is null) Pages = selection;
+        else _rejectedPages = text;
+        NotifySummaryChanged();
+    }
+
+    /// <summary>What the "Pages" box shows for this job.</summary>
+    public string PagesText => _rejectedPages ?? (_pages.IsAll ? string.Empty : _pages.ToString());
+
+    /// <summary>What is wrong with the pages typed for this job, or null.</summary>
+    public string? PagesProblem =>
+        _rejectedPages is null ? null : InputCheck.Pages(_rejectedPages, Name, PageCount, out _);
 
     /// <summary>Turns the user asked for, by 1-based page number.</summary>
     public Dictionary<int, int> Rotations { get; } = new();
@@ -26,6 +47,7 @@ public sealed class JobItem : INotifyPropertyChanged
         set
         {
             _pages = value;
+            _rejectedPages = null;
             // The list shows the selection, so it has to hear about the change.
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Pages)));
             NotifySummaryChanged();
@@ -42,6 +64,7 @@ public sealed class JobItem : INotifyPropertyChanged
         get
         {
             string pages = Strings.Count("Pages", PageCount);
+            if (_rejectedPages is not null) return pages + " · " + Strings.Get("PagesUnclear");
             if (!_pages.IsAll) pages += " · " + Strings.Format("Printing", _pages);
             if (Rotations.Count > 0) pages += " · " + Strings.Format("Turned", Rotations.Count);
             return pages;
