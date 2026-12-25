@@ -56,4 +56,21 @@ public sealed record Watermark
         int length = Math.Max(1, Text.Trim().Length);
         return Math.Clamp(diagonal * 0.85 / (length * 0.62), 8, 400);
     }
+
+    /// <summary>
+    /// How much a measured text has to grow or shrink to span most of the
+    /// diagonal and still lie on the sheet with every corner. The diagonal alone
+    /// is not enough: at 45 degrees an upright sheet runs out of width first,
+    /// and the first and last letters were cut off.
+    /// </summary>
+    internal double ScaleToFit(double textWidth, double textHeight, double sheetWidth, double sheetHeight)
+    {
+        double angle = AngleDegrees * Math.PI / 180;
+        double cos = Math.Abs(Math.Cos(angle)), sin = Math.Abs(Math.Sin(angle));
+        double diagonal = Math.Sqrt(sheetWidth * sheetWidth + sheetHeight * sheetHeight);
+
+        return Math.Min(diagonal * 0.8 / textWidth, Math.Min(
+            sheetWidth * 0.94 / (textWidth * cos + textHeight * sin),
+            sheetHeight * 0.94 / (textWidth * sin + textHeight * cos)));
+    }
 }

@@ -10,6 +10,7 @@ public class NUpGridTests
     [InlineData("1x2", 1, 2)]
     [InlineData("2x3", 2, 3)]
     [InlineData("4X4", 4, 4)]
+    [InlineData("2×3", 2, 3)]   // the sign the app itself shows
     [InlineData(" 3x1 ", 3, 1)]
     public void RowsByColumns_ParseAsWritten(string text, int rows, int columns)
     {

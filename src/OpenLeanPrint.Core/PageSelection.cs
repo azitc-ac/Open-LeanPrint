@@ -102,6 +102,13 @@ public sealed class PageSelection
     }
 
     /// <summary>
+    /// Whether a document of this length has every page named here. "3-" names
+    /// only page 3, so it fits any document that long.
+    /// </summary>
+    public bool FitsInto(int pageCount) =>
+        _ranges.All(range => range.From <= pageCount && (range.To <= pageCount || range.To == int.MaxValue));
+
+    /// <summary>
     /// Keeps the pages this selection includes, judged by
     /// <see cref="SourcePage.PageIndex"/> within its own document.
     /// </summary>

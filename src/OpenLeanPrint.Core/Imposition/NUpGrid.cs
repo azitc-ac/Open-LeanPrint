@@ -32,7 +32,7 @@ public static class NUpGrid
         string trimmed = text?.Trim() ?? string.Empty;
         if (trimmed.Length == 0) return false;
 
-        var parts = trimmed.Split('x', 'X');
+        var parts = trimmed.Split('x', 'X', '×');
         if (parts.Length == 2)
         {
             if (!TryPositive(parts[0], out rows) || !TryPositive(parts[1], out columns))

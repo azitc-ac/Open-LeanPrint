@@ -187,25 +187,27 @@ public sealed class PdfImposer
 
         string text = watermark.Text.Trim();
         double size = watermark.EffectiveFontSize(sheet.Width, sheet.Height);
+        string family = watermark.FontFamily;
         XFont font;
         try
         {
-            font = new XFont(watermark.FontFamily, size, XFontStyle.Bold);
+            font = new XFont(family, size, XFontStyle.Bold);
         }
         catch (Exception)
         {
             // An unavailable family must not cost the whole document.
-            font = new XFont("Arial", size, XFontStyle.Bold);
+            family = "Arial";
+            font = new XFont(family, size, XFontStyle.Bold);
         }
 
         // Measure and rescale so the text really spans the sheet rather than
         // relying on the estimate.
-        double target = Math.Sqrt(sheet.Width * sheet.Width + sheet.Height * sheet.Height) * 0.8;
-        double measured = gfx.MeasureString(text, font).Width;
-        if (measured > 0 && watermark.FontSize <= 0)
+        var measured = gfx.MeasureString(text, font);
+        if (measured.Width > 0 && watermark.FontSize <= 0)
         {
-            double corrected = Math.Clamp(size * target / measured, 8, 400);
-            if (Math.Abs(corrected - size) > 0.5) font = new XFont(watermark.FontFamily, corrected, XFontStyle.Bold);
+            double corrected = Math.Clamp(
+                size * watermark.ScaleToFit(measured.Width, measured.Height, sheet.Width, sheet.Height), 1, 400);
+            font = new XFont(family, corrected, XFontStyle.Bold);
         }
 
         var state = gfx.Save();

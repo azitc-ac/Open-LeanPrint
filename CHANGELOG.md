@@ -19,11 +19,20 @@ All notable changes to Open-LeanPrint. The format follows
 - The status text has a line of its own above the buttons. Next to them, longer
   messages were cut off, among them the reason why there is no sheet.
 - Labels stay with their box when the toolbar wraps.
+- Choosing **Booklet** also chooses two-sided printing over the short edge, and
+  leaving it brings the earlier choice back. If the sides are changed to
+  something a booklet cannot be folded from, the status says so.
 
 ### Fixed
 
 - The reason a layout is impossible was overwritten right away by the usual
   summary. It now stays until the settings change.
+- Entries that make no sense are explained and nothing is printed until they are
+  put right. A margin of "abc" silently meant no margin, a page the document
+  does not have silently dropped it, and a wrong grid just turned red.
+- "8.5" in the margin was read as 85 where the decimal separator is a comma.
+- The watermark was cut off at the edges of the sheet.
+- Pressing Enter right after an edit printed the sheet from before it.
 - Saving a PDF over a file that is open in another program showed a raw error.
 ## [0.4.2] — 2026-08-25
 

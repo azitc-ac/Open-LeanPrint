@@ -100,7 +100,7 @@
                         ToolTip="{l:Loc PrintTip}"/>
                 <ComboBox x:Name="PrinterBox" DockPanel.Dock="Right" Width="220"/>
                 <TextBlock DockPanel.Dock="Right" Text="{l:Loc Printer}" Style="{StaticResource Label}"/>
-                <ComboBox x:Name="DuplexBox" DockPanel.Dock="Right" Width="180"
+                <ComboBox x:Name="DuplexBox" DockPanel.Dock="Right" Width="180" SelectionChanged="Duplex_Changed"
                           ToolTip="{l:Loc SidesTip}"/>
                 <TextBlock DockPanel.Dock="Right" Text="{l:Loc Sides}" Style="{StaticResource Label}"/>
                 <Button x:Name="SaveButton" DockPanel.Dock="Right" Content="{l:Loc SavePdf}" Click="Save_Click"/>
@@ -205,7 +205,7 @@
                                    MouseRightButtonUp="Preview_RightClick"/>
                         </Border>
 
-                        <TextBlock x:Name="PreviewHint" Foreground="#FFD8D8DE" FontSize="14"
+                        <TextBlock x:Name="PreviewHint" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="460" Foreground="#FFD8D8DE" FontSize="14"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Text="{l:Loc PreviewHint}"/>
                     </Grid>

@@ -38,7 +38,7 @@
   <data name="PrintCloseTip" xml:space="preserve"><value>Druckt, leert die Liste und schließt das Fenster. Der übliche Abschluss: Was gedruckt ist, ist erledigt.</value></data>
   <data name="Print" xml:space="preserve"><value>Drucken</value></data>
   <data name="PrintTip" xml:space="preserve"><value>Druckt und lässt alles, wie es ist – für ein zweites Exemplar oder einen anderen Drucker.</value></data>
-  <data name="SidesTip" xml:space="preserve"><value>„Beidseitig (normal)“ passt für fast alles: Das Blatt wird über die lange Kante gewendet, wie in einem Buch. Für Broschüren „Beidseitig (Broschüre)“ wählen: Gewendet wird über die kurze Kante, sonst steht jede zweite Seite auf dem Kopf. Was der Drucker wirklich gemacht hat, steht nach dem Drucken unten links.</value></data>
+  <data name="SidesTip" xml:space="preserve"><value>„Beidseitig (normal)“ passt für fast alles: Das Blatt wird über die lange Kante gewendet, wie in einem Buch. Für Broschüren „Beidseitig (Broschüre)“ wählen: Gewendet wird über die kurze Kante, sonst steht jede zweite Seite auf dem Kopf. Beim Klick auf „Broschüre“ stellt sich das von selbst ein. Was der Drucker wirklich gemacht hat, steht nach dem Drucken unten links.</value></data>
   <data name="Sides" xml:space="preserve"><value>Druckart</value></data>
   <data name="Printer" xml:space="preserve"><value>Drucker</value></data>
   <data name="SavePdf" xml:space="preserve"><value>Als PDF speichern…</value></data>
@@ -134,4 +134,10 @@ Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt e
   <data name="ErrorUnreadablePdf" xml:space="preserve"><value>Diese Datei lässt sich nicht als PDF lesen. Vielleicht ist sie beschädigt, mit einem Kennwort geschützt oder gar kein PDF.</value></data>
   <data name="ErrorOther" xml:space="preserve"><value>Etwas hat nicht geklappt: {0}</value></data>
   <data name="GridBooklet" xml:space="preserve"><value>1x2</value></data>
+  <data name="ErrorGrid" xml:space="preserve"><value>Die Angabe bei „Zeilen x Spalten“ passt nicht. Richtig ist zum Beispiel 2x3 oder nur eine Anzahl wie 6.</value></data>
+  <data name="ErrorMillimetres" xml:space="preserve"><value>Bei „{0}“ bitte eine Zahl in Millimetern eingeben, zum Beispiel 8 oder 8,5.</value></data>
+  <data name="ErrorPages" xml:space="preserve"><value>Die Angabe bei „Seiten“ passt nicht. Richtig ist zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle Seiten.</value></data>
+  <data name="ErrorPagesMissing_One" xml:space="preserve"><value>{1} hat nur {0} Seite. Bitte die Angabe bei „Seiten“ ändern.</value></data>
+  <data name="ErrorPagesMissing_Other" xml:space="preserve"><value>{1} hat nur {0} Seiten. Bitte die Angabe bei „Seiten“ ändern.</value></data>
+  <data name="BookletSidesHint" xml:space="preserve"><value>Damit sich die Broschüre richtig falten lässt, bei „Druckart“ bitte „{0}“ wählen.</value></data>
 </root>

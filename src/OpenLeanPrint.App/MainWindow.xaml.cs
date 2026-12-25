@@ -90,6 +90,15 @@ public partial class MainWindow : Window
     private int _columns = 2;
     private bool _booklet;
 
+    /// <summary>The last margin and gutter that made sense, kept while a box holds something else.</summary>
+    private double _marginMm = 8;
+    private double _gutterMm = 2;
+
+    /// <summary>Why there is no sheet. Shown instead of the usual summary until it is put right.</summary>
+    private string? _problem;
+
+    private readonly BookletSides _bookletSides = new();
+
     /// <summary>
     /// The gutter is kept in points, like the rest of the geometry, but shown in
     /// millimetres: having the margin in mm and the gutter in points next to it
@@ -165,6 +174,8 @@ public partial class MainWindow : Window
         _columns = Math.Max(1, settings.Columns);
 
         if (Papers.Contains(settings.Paper)) PaperBox.SelectedItem = settings.Paper;
+        _marginMm = settings.MarginMm;
+        _gutterMm = MmFromPoints(settings.Gutter);
         MarginBox.Text = settings.MarginMm.ToString(CultureInfo.CurrentCulture);
         GutterBox.Text = MmFromPoints(settings.Gutter).ToString(CultureInfo.CurrentCulture);
         BorderToggle.IsChecked = settings.PageBorders;
@@ -192,7 +203,7 @@ public partial class MainWindow : Window
         Columns = _columns,
         Booklet = _booklet,
         Paper = (string)PaperBox.SelectedItem,
-        MarginMm = ParseNumber(MarginBox.Text, 0),
+        MarginMm = MarginMm(),
         Gutter = GutterPoints(),
         PageBorders = BorderToggle.IsChecked == true,
         Printer = PrinterBox.SelectedItem as string,
@@ -316,7 +327,8 @@ public partial class MainWindow : Window
     private void Border_Changed(object sender, RoutedEventArgs e) => _ = RefreshAsync();
 
     /// <summary>The gutter box in millimetres, as the points the engine works in.</summary>
-    private double GutterPoints() => PointsFromMm(ParseNumber(GutterBox.Text, 0));
+    private double GutterPoints() =>
+        PointsFromMm(InputCheck.TryMillimetres(GutterBox.Text, out double mm) ? mm : _gutterMm);
 
     /// <summary>Single entry point, so the toolbar toggle and the tray menu cannot drift apart.</summary>
     private void SetCollecting(bool collecting)
@@ -584,10 +596,7 @@ public partial class MainWindow : Window
         job.Rotations.Clear();
         job.NotifySummaryChanged();
 
-        _suppressPagesEdit = true;
-        PagesBox.Text = string.Empty;
-        _suppressPagesEdit = false;
-
+        ShowPages();
         _ = RefreshAsync();
     }
 
@@ -609,6 +618,7 @@ public partial class MainWindow : Window
         if (_jobs.Count == 0) return;
 
         _jobs.Clear();
+        ShowPages();
         _imposed = null;
         _layout = null;
         _sheetIndex = 0;
@@ -634,12 +644,21 @@ public partial class MainWindow : Window
     private void JobList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         // Show the selected job's own page range without treating it as an edit.
-        _suppressPagesEdit = true;
-        PagesBox.Text = JobList.SelectedItem is JobItem job && !job.Pages.IsAll ? job.Pages.ToString() : string.Empty;
-        _suppressPagesEdit = false;
+        ShowPages();
 
         ShowSheetOf(JobList.SelectedIndex);
         UpdateControls();
+        // An entry that made no sense went with the job it was typed for.
+        if (_problem is not null) _ = RefreshAsync();
+    }
+
+    /// <summary>Writes the selected job's pages into the box without it counting as an edit.</summary>
+    private void ShowPages()
+    {
+        _suppressPagesEdit = true;
+        PagesBox.Text = JobList.SelectedItem is JobItem job && !job.Pages.IsAll ? job.Pages.ToString() : string.Empty;
+        _suppressPagesEdit = false;
+        Mark(PagesBox, valid: true);
     }
 
     /// <summary>Applies the "Pages" box to the selected job, e.g. 1-4,7 or 3-.</summary>
@@ -648,13 +667,13 @@ public partial class MainWindow : Window
         if (!IsLoaded || _suppressPagesEdit) return;
         if (JobList.SelectedItem is not JobItem job) return;
 
-        bool valid = PageSelection.TryParse(PagesBox.Text, out var selection);
-        // Red while it does not parse - but never silently print the wrong pages.
-        PagesBox.Foreground = valid ? SystemColors.ControlTextBrush : System.Windows.Media.Brushes.Firebrick;
-        if (!valid) return;
-
-        job.Pages = selection;
-        _sheetIndex = 0;
+        // What does not make sense is explained by the refresh - and never
+        // silently prints the wrong pages.
+        if (InputCheck.Pages(PagesBox.Text, job.Name, job.PageCount, out var selection) is null)
+        {
+            job.Pages = selection;
+            _sheetIndex = 0;
+        }
         _debounce.Stop();
         _debounce.Start();
     }
@@ -667,6 +686,8 @@ public partial class MainWindow : Window
 
         foreach (var preset in Presets)
             preset.IsChecked = ReferenceEquals(preset, clicked);
+
+        SelectDuplex(_bookletSides.Switch(_booklet, tag == "booklet", SelectedDuplex()));
 
         if (tag == "booklet")
         {
@@ -696,9 +717,10 @@ public partial class MainWindow : Window
     {
         if (!IsLoaded || _suppressGridEdit) return;
 
-        bool valid = NUpGrid.TryParse(GridBox.Text, out int rows, out int columns);
-        GridBox.Foreground = valid ? SystemColors.ControlTextBrush : System.Windows.Media.Brushes.Firebrick;
-        if (!valid) return;
+        _debounce.Stop();
+        _debounce.Start();
+        // The refresh explains what is wrong with it.
+        if (!NUpGrid.TryParse(GridBox.Text, out int rows, out int columns)) return;
 
         _rows = rows;
         _columns = columns;
@@ -711,8 +733,6 @@ public partial class MainWindow : Window
         HighlightPresets();
 
         _sheetIndex = 0;
-        _debounce.Stop();
-        _debounce.Start();
     }
 
     /// <summary>Writes the grid box without it counting as an edit.</summary>
@@ -721,7 +741,7 @@ public partial class MainWindow : Window
         _suppressGridEdit = true;
         GridBox.Text = _booklet ? Strings.Get("GridBooklet") : NUpGrid.Format(_rows, _columns);
         GridBox.IsEnabled = !_booklet;
-        GridBox.Foreground = SystemColors.ControlTextBrush;
+        Mark(GridBox, valid: true);
         _suppressGridEdit = false;
     }
 
@@ -738,13 +758,58 @@ public partial class MainWindow : Window
         _debounce.Start();
     }
 
-    /// <summary>Accepts both "8.5" and "8,5" — the box is typed in, not parsed from a file.</summary>
-    private static double ParseNumber(string text, double fallback)
+    private void Duplex_Changed(object sender, SelectionChangedEventArgs e)
     {
-        if (double.TryParse(text, NumberStyles.Any, CultureInfo.CurrentCulture, out double value) ||
-            double.TryParse(text, NumberStyles.Any, CultureInfo.InvariantCulture, out value))
-            return value >= 0 ? value : fallback;
-        return fallback;
+        // The status says so when the choice does not suit a booklet.
+        if (IsLoaded) UpdateControls();
+    }
+
+    private void SelectDuplex(DuplexMode mode) =>
+        DuplexBox.SelectedItem = DuplexChoices.FirstOrDefault(choice => choice.Mode == mode) ?? DuplexChoices[0];
+
+    private double MarginMm() => InputCheck.TryMillimetres(MarginBox.Text, out double mm) ? mm : _marginMm;
+
+    private static void Mark(TextBox box, bool valid) =>
+        box.Foreground = valid ? SystemColors.ControlTextBrush : System.Windows.Media.Brushes.Firebrick;
+
+    /// <summary>
+    /// What is wrong with the boxes, in a sentence, or null when all of them
+    /// make sense. Marks the ones that do not.
+    /// </summary>
+    private string? CheckInput()
+    {
+        bool grid = _booklet || NUpGrid.TryParse(GridBox.Text, out _, out _);
+        Mark(GridBox, grid);
+
+        bool margin = InputCheck.TryMillimetres(MarginBox.Text, out double marginMm);
+        Mark(MarginBox, margin);
+        if (margin) _marginMm = marginMm;
+
+        bool gutter = InputCheck.TryMillimetres(GutterBox.Text, out double gutterMm);
+        Mark(GutterBox, gutter);
+        if (gutter) _gutterMm = gutterMm;
+
+        // A job whose pages were all removed shows "0" there, which nobody typed.
+        string? pages = JobList.SelectedItem is JobItem job && PagesBox.Text != job.Pages.ToString()
+            ? InputCheck.Pages(PagesBox.Text, job.Name, job.PageCount, out _)
+            : null;
+        Mark(PagesBox, pages is null);
+
+        return !grid ? Strings.Get("ErrorGrid")
+            : !margin ? Strings.Format("ErrorMillimetres", Strings.Get("Margin"))
+            : !gutter ? Strings.Format("ErrorMillimetres", Strings.Get("Gutter"))
+            : pages;
+    }
+
+    /// <summary>
+    /// Applies what was typed a moment ago. Pressing Enter right after an edit
+    /// would otherwise print the sheet from before it.
+    /// </summary>
+    private async Task ApplyPendingEditsAsync()
+    {
+        if (!_debounce.IsEnabled) return;
+        _debounce.Stop();
+        await RefreshAsync();
     }
 
     // ---------- imposition & preview ----------
@@ -756,6 +821,13 @@ public partial class MainWindow : Window
         _work = cancellation;
         var token = cancellation.Token;
 
+        _problem = CheckInput();
+        if (_problem is not null)
+        {
+            ShowNoSheet();
+            return;
+        }
+
         var documents = _jobs.Select(job => job.Pdf).ToList();
         var selections = _jobs.Select(job => job.Pages).ToList();
         // Copy the turns out of the jobs: the imposition runs off the UI thread.
@@ -764,15 +836,12 @@ public partial class MainWindow : Window
             .ToDictionary(entry => entry.index, entry => entry.turns);
         if (documents.Count == 0)
         {
-            _imposed = null;
-            _sheetCount = 0;
-            PreviewImage.Source = null;
-            UpdateControls();
+            ShowNoSheet();
             return;
         }
 
         var paper = PaperSizes.ByName((string)PaperBox.SelectedItem) ?? PaperSizes.A4;
-        double marginMm = ParseNumber(MarginBox.Text, 0);
+        double marginMm = MarginMm();
         double gutter = GutterPoints();
         bool booklet = _booklet;
         // A new imposer per run: watermark and borders are part of its configuration.
@@ -792,7 +861,6 @@ public partial class MainWindow : Window
         };
 
         StatusText.Text = Strings.Get("Imposing");
-        string? failure = null;
         try
         {
             var (imposed, sheets, layout) = await Task.Run(() =>
@@ -826,18 +894,24 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            _imposed = null;
-            _sheetCount = 0;
-            _layout = null;
-            PreviewImage.Source = null;
-            StatusText.Text = failure = ErrorText.For(ex);
+            // Superseded meanwhile: the newer run says what holds now.
+            if (!ReferenceEquals(_work, cancellation)) return;
+            _problem = ErrorText.For(ex);
+            ShowNoSheet();
         }
         finally
         {
             if (ReferenceEquals(_work, cancellation)) UpdateControls();
-            // UpdateControls writes the usual summary; the reason there is no sheet matters more.
-            if (failure is not null) StatusText.Text = failure;
         }
+    }
+
+    private void ShowNoSheet()
+    {
+        _imposed = null;
+        _sheetCount = 0;
+        _layout = null;
+        PreviewImage.Source = null;
+        UpdateControls();
     }
 
     private async Task ShowSheetAsync(CancellationToken token)
@@ -957,12 +1031,7 @@ public partial class MainWindow : Window
     {
         job.Pages = pages;
 
-        if (ReferenceEquals(JobList.SelectedItem, job))
-        {
-            _suppressPagesEdit = true;
-            PagesBox.Text = pages.IsAll ? string.Empty : pages.ToString();
-            _suppressPagesEdit = false;
-        }
+        if (ReferenceEquals(JobList.SelectedItem, job)) ShowPages();
 
         _sheetIndex = 0;
         _ = RefreshAsync();
@@ -1001,6 +1070,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Not worth keeping: it would come back as something nobody chose.
+        if (CheckInput() is { } problem)
+        {
+            StatusText.Text = problem;
+            return;
+        }
+
         var profile = new LayoutProfile
         {
             Name = name,
@@ -1008,7 +1084,7 @@ public partial class MainWindow : Window
             Columns = _columns,
             Booklet = _booklet,
             Paper = (string)PaperBox.SelectedItem,
-            MarginMm = ParseNumber(MarginBox.Text, 0),
+            MarginMm = MarginMm(),
             Gutter = GutterPoints(),
             PageBorders = BorderToggle.IsChecked == true,
             Watermark = string.IsNullOrWhiteSpace(WatermarkBox.Text) ? null : WatermarkBox.Text.Trim(),
@@ -1200,6 +1276,7 @@ public partial class MainWindow : Window
     /// <summary>Prints the imposed document. False when nothing was sent.</summary>
     private async Task<bool> PrintAsync()
     {
+        await ApplyPendingEditsAsync();
         if (_imposed is null) return false;
         if (PrinterBox.SelectedItem is not string printer)
         {
@@ -1250,8 +1327,9 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Save_Click(object sender, RoutedEventArgs e)
+    private async void Save_Click(object sender, RoutedEventArgs e)
     {
+        await ApplyPendingEditsAsync();
         if (_imposed is null) return;
 
         string suggested = _jobs.Count > 0
@@ -1299,6 +1377,8 @@ public partial class MainWindow : Window
         EmptyPoolHint.Visibility = hasJobs ? Visibility.Collapsed : Visibility.Visible;
         SheetShadow.Visibility = hasSheets ? Visibility.Visible : Visibility.Collapsed;
         PreviewHint.Visibility = hasSheets ? Visibility.Collapsed : Visibility.Visible;
+        // Where one looks for the sheet is where the reason for its absence belongs.
+        PreviewHint.Text = _problem ?? Strings.Get("PreviewHint");
 
         RemoveButton.IsEnabled = hasSelection;
         UpButton.IsEnabled = hasSelection && JobList.SelectedIndex > 0;
@@ -1313,6 +1393,12 @@ public partial class MainWindow : Window
         SheetLabel.Text = hasSheets ? Strings.Format("SheetOf", _sheetIndex + 1, _sheetCount) : "—";
         PreviewTip.Visibility = hasSheets ? Visibility.Visible : Visibility.Hidden;
 
+        if (_problem is not null)
+        {
+            StatusText.Text = _problem;
+            return;
+        }
+
         if (!hasJobs)
         {
             StatusText.Text = Strings.Get("NoJobs");
@@ -1326,5 +1412,7 @@ public partial class MainWindow : Window
         StatusText.Text = hasSheets
             ? $"{pool} → {Strings.Count("Sheets", _sheetCount)} · {LayoutDescription()}"
             : pool;
+        if (hasSheets && !BookletSides.Suits(_booklet, SelectedDuplex()))
+            StatusText.Text += Environment.NewLine + Strings.Format("BookletSidesHint", Strings.Get("DuplexShort"));
     }
 }

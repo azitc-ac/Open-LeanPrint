@@ -38,7 +38,7 @@
   <data name="PrintCloseTip" xml:space="preserve"><value>Print, empty the pool and put the window away. The usual end of a job: what you have printed is done with.</value></data>
   <data name="Print" xml:space="preserve"><value>Print</value></data>
   <data name="PrintTip" xml:space="preserve"><value>Print and leave everything as it is - for a second copy, or another printer.</value></data>
-  <data name="SidesTip" xml:space="preserve"><value>Long edge is the usual choice for upright sheets - the back reads like the next page of a book. Booklets need short edge instead: their sheets are landscape, so flipping the long edge prints every second side upside down. What was actually applied is reported after printing.</value></data>
+  <data name="SidesTip" xml:space="preserve"><value>Long edge is the usual choice for upright sheets - the back reads like the next page of a book. Booklets need short edge instead: their sheets are landscape, so flipping the long edge prints every second side upside down. Choosing Booklet sets this by itself. What was actually applied is reported after printing.</value></data>
   <data name="Sides" xml:space="preserve"><value>Sides</value></data>
   <data name="Printer" xml:space="preserve"><value>Printer</value></data>
   <data name="SavePdf" xml:space="preserve"><value>Save PDF…</value></data>
@@ -130,4 +130,10 @@ Windows will ask for administrator rights once - creating a printer queue requir
   <data name="ErrorUnreadablePdf" xml:space="preserve"><value>This is not a PDF that can be read. It may be damaged or protected by a password.</value></data>
   <data name="ErrorOther" xml:space="preserve"><value>Something went wrong: {0}</value></data>
   <data name="GridBooklet" xml:space="preserve"><value>2-up</value></data>
+  <data name="ErrorGrid" xml:space="preserve"><value>The grid is not clear. Type rows x columns, such as 2x3, or just a count like 6.</value></data>
+  <data name="ErrorMillimetres" xml:space="preserve"><value>“{0}” needs a number in millimetres, such as 8 or 8.5.</value></data>
+  <data name="ErrorPages" xml:space="preserve"><value>The page selection is not clear. Type numbers such as 1-4,7 or 3- (from page 3), or leave it empty for all pages.</value></data>
+  <data name="ErrorPagesMissing_One" xml:space="preserve"><value>{1} has only {0} page. Please change the selection in “Pages”.</value></data>
+  <data name="ErrorPagesMissing_Other" xml:space="preserve"><value>{1} has only {0} pages. Please change the selection in “Pages”.</value></data>
+  <data name="BookletSidesHint" xml:space="preserve"><value>To fold this into a booklet, choose “{0}” under Sides.</value></data>
 </root>
