@@ -50,6 +50,9 @@ public sealed record AppSettings
     public bool ShowOnCapture { get; init; } = true;
 
 
+    /// <summary>Whether the less common layout settings are unfolded.</summary>
+    public bool MoreSettings { get; init; }
+
     /// <summary>Whether the app has already offered to create the printer.</summary>
     public bool PrinterSetupOffered { get; init; }
     public List<LayoutProfile> Profiles { get; init; } = new();

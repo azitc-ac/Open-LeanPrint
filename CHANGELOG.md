@@ -18,6 +18,11 @@ All notable changes to Open-LeanPrint. The format follows
 
 - The status text has a line of its own above the buttons. Next to them, longer
   messages were cut off, among them the reason why there is no sheet.
+- The toolbar shows what every print needs: pages per sheet and paper. Grid,
+  margin, gutter, borders, watermark and profiles are behind **More settings**.
+  The app remembers whether they are open, and opens them when one of them is
+  the reason there is no sheet.
+- Deleting a saved profile asks first.
 - Labels stay with their box when the toolbar wraps.
 - The status counts sheets of paper when the sides are chosen in the app, and
   says when a booklet ends in empty pages.
@@ -40,6 +45,7 @@ All notable changes to Open-LeanPrint. The format follows
 - The watermark was cut off at the edges of the sheet.
 - Pressing Enter right after an edit printed the sheet from before it.
 - Saving a PDF over a file that is open in another program showed a raw error.
+
 ## [0.4.2] — 2026-08-25
 
 ### Fixed

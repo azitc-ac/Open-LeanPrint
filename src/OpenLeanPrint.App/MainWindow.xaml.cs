@@ -169,6 +169,7 @@ public partial class MainWindow : Window
     private void ApplySettings(AppSettings settings)
     {
         _printerSetupOffered = settings.PrinterSetupOffered;
+        MoreToggle.IsChecked = settings.MoreSettings;
         SetShowOnCapture(settings.ShowOnCapture);
         _booklet = settings.Booklet;
         _rows = Math.Max(1, settings.Rows);
@@ -214,6 +215,7 @@ public partial class MainWindow : Window
         Profiles = _profiles.ToList(),
         CollectCapturedJobs = CollectToggle.IsChecked == true,
         ShowOnCapture = _showOnCapture,
+        MoreSettings = MoreToggle.IsChecked == true,
     };
 
     private DuplexMode SelectedDuplex() =>
@@ -793,6 +795,9 @@ public partial class MainWindow : Window
         string? pages = _jobs.Select(job => job.PagesProblem).FirstOrDefault(problem => problem is not null);
         Mark(PagesBox, (JobList.SelectedItem as JobItem)?.PagesProblem is null);
 
+        // The box a message talks about has to be on screen.
+        if (!grid || !margin || !gutter) MoreToggle.IsChecked = true;
+
         return !grid ? Strings.Get("ErrorGrid")
             : !margin ? Strings.Format("ErrorMillimetres", Strings.Get("Margin"))
             : !gutter ? Strings.Format("ErrorMillimetres", Strings.Get("Gutter"))
@@ -896,6 +901,8 @@ public partial class MainWindow : Window
             // Superseded meanwhile: the newer run says what holds now.
             if (!ReferenceEquals(_work, cancellation)) return;
             _problem = ErrorText.For(ex);
+            // Margin and gutter are what to change then.
+            if (ex is KnownProblemException { Problem: KnownProblem.NoRoomForCells }) MoreToggle.IsChecked = true;
             ShowNoSheet();
         }
         finally
@@ -1134,6 +1141,11 @@ public partial class MainWindow : Window
         if (index < 0) return;
 
         var profile = _profiles[index];
+        var answer = MessageBox.Show(this, Strings.Format("DeleteProfileQuestion", profile.Name),
+                                     Strings.Get("DeleteProfileTitle"), MessageBoxButton.YesNo,
+                                     MessageBoxImage.Question, MessageBoxResult.No);
+        if (answer != MessageBoxResult.Yes) return;
+
         _profiles.RemoveAt(index);
         ProfileBox.Text = string.Empty;
         StatusText.Text = Strings.Format("ProfileDeleted", profile.Name);

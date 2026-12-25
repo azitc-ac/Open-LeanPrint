@@ -10,6 +10,9 @@
     <SolidColorBrush x:Key="Accent"     Color="#FF2F6FEB"/>
     <SolidColorBrush x:Key="Mat"        Color="#FF56565E"/>
 
+    <!-- Shows an element while a toggle is on. -->
+    <BooleanToVisibilityConverter x:Key="WhenOn"/>
+
     <!--
         Deliberately no Foreground here. WPF draws a button's text with a
         TextBlock of its own, and an implicit style with an explicit Foreground

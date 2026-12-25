@@ -12,10 +12,10 @@
   <data name="RemovePrinter" xml:space="preserve"><value>Remove virtual printer</value></data>
   <data name="SetupPrinterTip" xml:space="preserve"><value>Creates the Windows printer queue that feeds OpenLeanPrint. Needs administrator rights once.</value></data>
   <data name="Layout" xml:space="preserve"><value>Layout</value></data>
-  <data name="LayoutTip" xml:space="preserve"><value>How many pages go on one sheet. These buttons are the usual choices and simply fill in the Grid box next to them.</value></data>
+  <data name="LayoutTip" xml:space="preserve"><value>How many pages go on one sheet. These buttons are the usual choices and simply fill in the Grid box under More settings.</value></data>
   <data name="OneUp" xml:space="preserve"><value>1-up</value></data>
   <data name="TwoUp" xml:space="preserve"><value>2-up</value></data>
-  <data name="TwoUpTip" xml:space="preserve"><value>Two pages per sheet: stacked and turned sideways, which fills the sheet. Side by side upright is 1x2 in the Grid box.</value></data>
+  <data name="TwoUpTip" xml:space="preserve"><value>Two pages per sheet: stacked and turned sideways, which fills the sheet. Side by side upright is 1x2 in the Grid box under More settings.</value></data>
   <data name="FourUp" xml:space="preserve"><value>4-up</value></data>
   <data name="NineUp" xml:space="preserve"><value>9-up</value></data>
   <data name="Booklet" xml:space="preserve"><value>Booklet</value></data>
@@ -144,4 +144,8 @@ Windows will ask for administrator rights once - creating a printer queue requir
   <data name="BookletEmpty_One" xml:space="preserve"><value>The booklet has {1} pages; {0} of them stays empty.</value></data>
   <data name="BookletEmpty_Other" xml:space="preserve"><value>The booklet has {1} pages; {0} of them stay empty.</value></data>
   <data name="PaperOpen" xml:space="preserve"><value>{0} to {1} sheets, up to the printer</value></data>
+  <data name="MoreSettings" xml:space="preserve"><value>More settings</value></data>
+  <data name="MoreSettingsTip" xml:space="preserve"><value>Grid, margin, gutter, page borders, watermark and saved profiles.</value></data>
+  <data name="DeleteProfileTitle" xml:space="preserve"><value>Delete profile</value></data>
+  <data name="DeleteProfileQuestion" xml:space="preserve"><value>Delete the profile “{0}”? This cannot be undone.</value></data>
 </root>

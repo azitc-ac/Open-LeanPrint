@@ -12,10 +12,10 @@
   <data name="RemovePrinter" xml:space="preserve"><value>Drucker „Open-LeanPrint“ entfernen</value></data>
   <data name="SetupPrinterTip" xml:space="preserve"><value>Legt in Windows den Drucker „Open-LeanPrint“ an. Was darauf gedruckt wird, landet hier statt auf Papier. Windows fragt dafür einmal nach Administratorrechten.</value></data>
   <data name="Layout" xml:space="preserve"><value>Seiten pro Blatt</value></data>
-  <data name="LayoutTip" xml:space="preserve"><value>Wie viele Seiten auf eine Blattseite kommen. Diese Auswahl füllt auch das Feld „Zeilen x Spalten“ aus.</value></data>
+  <data name="LayoutTip" xml:space="preserve"><value>Wie viele Seiten auf eine Blattseite kommen. Diese Auswahl füllt auch das Feld „Zeilen x Spalten“ unter „Weitere Einstellungen“ aus.</value></data>
   <data name="OneUp" xml:space="preserve"><value>1</value></data>
   <data name="TwoUp" xml:space="preserve"><value>2</value></data>
-  <data name="TwoUpTip" xml:space="preserve"><value>Zwei Seiten je Blatt, übereinander und quer gedreht, so ist das Blatt gefüllt. Für zwei Seiten aufrecht nebeneinander bei „Zeilen x Spalten“ 1x2 eingeben.</value></data>
+  <data name="TwoUpTip" xml:space="preserve"><value>Zwei Seiten je Blatt, übereinander und quer gedreht, so ist das Blatt gefüllt. Für zwei Seiten aufrecht nebeneinander unter „Weitere Einstellungen“ bei „Zeilen x Spalten“ 1x2 eingeben.</value></data>
   <data name="FourUp" xml:space="preserve"><value>4</value></data>
   <data name="NineUp" xml:space="preserve"><value>9</value></data>
   <data name="Booklet" xml:space="preserve"><value>Broschüre</value></data>
@@ -148,4 +148,8 @@ Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt e
   <data name="BookletEmpty_One" xml:space="preserve"><value>Das Heft hat {1} Seiten, {0} davon bleibt leer.</value></data>
   <data name="BookletEmpty_Other" xml:space="preserve"><value>Das Heft hat {1} Seiten, {0} davon bleiben leer.</value></data>
   <data name="PaperOpen" xml:space="preserve"><value>{0} bis {1} Blatt, je nach Drucker</value></data>
+  <data name="MoreSettings" xml:space="preserve"><value>Weitere Einstellungen</value></data>
+  <data name="MoreSettingsTip" xml:space="preserve"><value>Ränder, Abstände, Rahmen, Wasserzeichen und gespeicherte Einstellungen ein- oder ausblenden.</value></data>
+  <data name="DeleteProfileTitle" xml:space="preserve"><value>Einstellungen löschen</value></data>
+  <data name="DeleteProfileQuestion" xml:space="preserve"><value>Sollen die gespeicherten Einstellungen „{0}“ gelöscht werden? Das lässt sich nicht rückgängig machen.</value></data>
 </root>

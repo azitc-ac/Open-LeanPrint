@@ -113,17 +113,22 @@ do not want.
 Selecting a job does two things: the preview turns to the first sheet that job
 appears on — useful once several are pooled — and the **Pages** box below applies
 to it. `1-4,7` keeps those pages, `3-` keeps everything from page three, empty
-keeps all. The box turns red while what you typed is not a valid range, and
-nothing is applied until it is.
+keeps all. The box turns red while what you typed is not a valid range or names
+pages the document does not have; the app says what is wrong, and nothing is
+printed until it is corrected.
 
 **Layout (top).** How many pages go on one sheet. The buttons — 1-up, 2-up,
 4-up, 9-up, booklet — are the usual choices, and all they do is fill in the
-**Grid** box next to them: pressing *4-up* writes `2x2`, meaning two rows by two
+**Grid** box under **More settings**: pressing *4-up* writes `2x2`, meaning two rows by two
 columns, four pages per sheet. *2-up* writes `2x1`: two pages stacked and turned
 sideways, which fills the sheet — side by side and upright would leave the top
 and bottom thirds empty. Type `1x2` if you want that anyway. Type into the box for anything the buttons do not
 cover: `2x3`, `1x4`, `4x4`, or just a count like `6`. A grid with no matching
 button simply leaves them all unlit.
+
+**More settings** unfolds everything below, from the grid to the profiles. The
+app remembers whether it was open, and opens it by itself when one of these
+boxes is the reason there is no sheet.
 
 **Margin** is the blank border around the whole sheet; **gutter** is the space
 between the pages on it. With a 1x1 layout the gutter does nothing, because

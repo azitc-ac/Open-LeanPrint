@@ -10,9 +10,10 @@
 
     <DockPanel>
 
-        <!-- Toolbar: everything that changes the layout -->
+        <!-- Toolbar: where the pages come from, how many go on a sheet, and the rest on request -->
         <Border DockPanel.Dock="Top" Background="{StaticResource Panel}"
                 BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="12,10">
+            <StackPanel>
             <WrapPanel>
                 <Button x:Name="AddButton" Content="{l:Loc AddPdfs}" Click="AddJobs_Click"/>
                 <Button x:Name="RemoveButton" Content="{l:Loc Remove}" Click="RemoveJob_Click"/>
@@ -22,8 +23,9 @@
                 <Button x:Name="PrinterSetupButton" Content="{l:Loc SetupPrinter}" Click="PrinterSetup_Click"
                         ToolTip="{l:Loc SetupPrinterTip}"/>
 
-                <Border Width="1" Background="{StaticResource Line}" Margin="8,2,14,2"/>
+            </WrapPanel>
 
+            <WrapPanel Margin="0,6,0,0">
                 <TextBlock Text="{l:Loc Layout}" Style="{StaticResource Label}" Margin="0,3,8,3"
                            ToolTip="{l:Loc LayoutTip}"/>
                 <ToggleButton x:Name="Preset1Up" Content="{l:Loc OneUp}" Click="Preset_Click" Tag="1x1"/>
@@ -33,16 +35,22 @@
                 <ToggleButton x:Name="Preset9Up" Content="{l:Loc NineUp}" Click="Preset_Click" Tag="3x3"/>
                 <ToggleButton x:Name="PresetBooklet" Content="{l:Loc Booklet}" Click="Preset_Click" Tag="booklet"/>
 
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{l:Loc Paper}" Style="{StaticResource Label}"/>
+                    <ComboBox x:Name="PaperBox" Width="92" SelectionChanged="Paper_Changed"/>
+                </StackPanel>
+
+                <ToggleButton x:Name="MoreToggle" Content="{l:Loc MoreSettings}" Margin="18,0,0,0"
+                              ToolTip="{l:Loc MoreSettingsTip}"/>
+            </WrapPanel>
+
+            <WrapPanel Margin="0,6,0,0"
+                       Visibility="{Binding IsChecked, ElementName=MoreToggle, Converter={StaticResource WhenOn}}">
                 <!-- Each label stays with its box when the bar wraps; how wide the texts are depends on the language. -->
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{l:Loc Grid}" Style="{StaticResource Label}"/>
                     <TextBox x:Name="GridBox" Width="62" Text="2x2" TextChanged="Grid_Changed"
                              ToolTip="{l:Loc GridTip}"/>
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{l:Loc Paper}" Style="{StaticResource Label}"/>
-                    <ComboBox x:Name="PaperBox" Width="92" SelectionChanged="Paper_Changed"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal">
@@ -84,6 +92,7 @@
                             ToolTip="{l:Loc DeleteProfileTip}"/>
                 </StackPanel>
             </WrapPanel>
+            </StackPanel>
         </Border>
 
         <!-- Action bar: what leaves the app -->
