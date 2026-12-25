@@ -11,13 +11,13 @@
   <data name="SetupPrinter" xml:space="preserve"><value>Drucker „Open-LeanPrint“ einrichten…</value></data>
   <data name="RemovePrinter" xml:space="preserve"><value>Drucker „Open-LeanPrint“ entfernen</value></data>
   <data name="SetupPrinterTip" xml:space="preserve"><value>Legt in Windows den Drucker „Open-LeanPrint“ an. Was darauf gedruckt wird, landet hier statt auf Papier. Windows fragt dafür einmal nach Administratorrechten.</value></data>
-  <data name="Layout" xml:space="preserve"><value>Aufteilung</value></data>
-  <data name="LayoutTip" xml:space="preserve"><value>Wie viele Seiten auf ein Blatt kommen. Die Schaltflächen sind die üblichen Aufteilungen; sie füllen das Feld „Zeilen x Spalten“ aus.</value></data>
-  <data name="OneUp" xml:space="preserve"><value>1 Seite</value></data>
-  <data name="TwoUp" xml:space="preserve"><value>2 Seiten</value></data>
+  <data name="Layout" xml:space="preserve"><value>Seiten pro Blatt</value></data>
+  <data name="LayoutTip" xml:space="preserve"><value>Wie viele Seiten auf eine Blattseite kommen. Diese Auswahl füllt auch das Feld „Zeilen x Spalten“ aus.</value></data>
+  <data name="OneUp" xml:space="preserve"><value>1</value></data>
+  <data name="TwoUp" xml:space="preserve"><value>2</value></data>
   <data name="TwoUpTip" xml:space="preserve"><value>Zwei Seiten je Blatt, übereinander und quer gedreht, so ist das Blatt gefüllt. Für zwei Seiten aufrecht nebeneinander bei „Zeilen x Spalten“ 1x2 eingeben.</value></data>
-  <data name="FourUp" xml:space="preserve"><value>4 Seiten</value></data>
-  <data name="NineUp" xml:space="preserve"><value>9 Seiten</value></data>
+  <data name="FourUp" xml:space="preserve"><value>4</value></data>
+  <data name="NineUp" xml:space="preserve"><value>9</value></data>
   <data name="Booklet" xml:space="preserve"><value>Broschüre</value></data>
   <data name="Grid" xml:space="preserve"><value>Zeilen x Spalten</value></data>
   <data name="GridTip" xml:space="preserve"><value>Wie die Seiten auf dem Blatt angeordnet sind: 2x2 heißt zwei Zeilen und zwei Spalten, also vier Seiten. Hier lässt sich eingeben, was die Schaltflächen nicht bieten, zum Beispiel 2x3, 1x4 oder nur eine Anzahl wie 6.</value></data>
@@ -38,14 +38,14 @@
   <data name="PrintCloseTip" xml:space="preserve"><value>Druckt, leert die Liste und schließt das Fenster. Der übliche Abschluss: Was gedruckt ist, ist erledigt.</value></data>
   <data name="Print" xml:space="preserve"><value>Drucken</value></data>
   <data name="PrintTip" xml:space="preserve"><value>Druckt und lässt alles, wie es ist – für ein zweites Exemplar oder einen anderen Drucker.</value></data>
-  <data name="SidesTip" xml:space="preserve"><value>„Beidseitig (normal)“ passt für fast alles: Das Blatt wird über die lange Kante gewendet, wie in einem Buch. Für Broschüren „Beidseitig (Broschüre)“ wählen: Gewendet wird über die kurze Kante, sonst steht jede zweite Seite auf dem Kopf. Beim Klick auf „Broschüre“ stellt sich das von selbst ein. Was der Drucker wirklich gemacht hat, steht nach dem Drucken unten links.</value></data>
+  <data name="SidesTip" xml:space="preserve"><value>„Drucker entscheidet“ übernimmt, was in Windows für diesen Drucker eingestellt ist. „Beidseitig (normal)“ passt für fast alles: Das Blatt wird über die lange Kante gewendet, wie in einem Buch. Für Broschüren „Beidseitig (Broschüre)“ wählen: Gewendet wird über die kurze Kante, sonst steht jede zweite Seite auf dem Kopf. Beim Klick auf „Broschüre“ stellt sich das von selbst ein. Was der Drucker wirklich gemacht hat, steht nach dem Drucken unten links.</value></data>
   <data name="Sides" xml:space="preserve"><value>Druckart</value></data>
   <data name="Printer" xml:space="preserve"><value>Drucker</value></data>
   <data name="SavePdf" xml:space="preserve"><value>Als PDF speichern…</value></data>
   <data name="NoJobs" xml:space="preserve"><value>Noch keine Dokumente.</value></data>
   <data name="JobPool" xml:space="preserve"><value>Dokumente</value></data>
   <data name="JobPoolHint" xml:space="preserve"><value>Die Dokumente werden in dieser Reihenfolge gedruckt und teilen sich die Blätter. Mit ↑ ↓ die Reihenfolge ändern. Ein Dokument anklicken, um nur bestimmte Seiten daraus zu drucken.</value></data>
-  <data name="Pages" xml:space="preserve"><value>Seiten</value></data>
+  <data name="Pages" xml:space="preserve"><value>Seitenbereich</value></data>
   <data name="PagesTip" xml:space="preserve"><value>Welche Seiten des ausgewählten Dokuments gedruckt werden, zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle.</value></data>
   <data name="MoveUpTip" xml:space="preserve"><value>Dokument nach oben</value></data>
   <data name="MoveDownTip" xml:space="preserve"><value>Dokument nach unten</value></data>
@@ -58,7 +58,7 @@
 Oder „Aus anderen Programmen übernehmen“ einschalten und zum Beispiel in Word auf dem Drucker „Open-LeanPrint“ drucken.</value></data>
   <data name="PreviewHint" xml:space="preserve"><value>Hier erscheint das fertige Blatt.</value></data>
   <data name="PreviewTip" xml:space="preserve"><value>Rechtsklick auf eine Seite in der Vorschau, um sie zu entfernen oder zu drehen.</value></data>
-  <data name="DuplexDefault" xml:space="preserve"><value>Wie am Drucker eingestellt</value></data>
+  <data name="DuplexDefault" xml:space="preserve"><value>Drucker entscheidet</value></data>
   <data name="DuplexSimplex" xml:space="preserve"><value>Einseitig</value></data>
   <data name="DuplexLong" xml:space="preserve"><value>Beidseitig (normal)</value></data>
   <data name="DuplexShort" xml:space="preserve"><value>Beidseitig (Broschüre)</value></data>
@@ -125,7 +125,7 @@ Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt e
   <data name="TrayPopUp" xml:space="preserve"><value>Fenster bei neuem Dokument öffnen</value></data>
   <data name="TrayExit" xml:space="preserve"><value>Beenden</value></data>
   <data name="ErrorNoRoom" xml:space="preserve"><value>So passt es nicht auf das Blatt. Bitte weniger Seiten je Blatt, einen kleineren Rand oder einen kleineren Seitenabstand wählen.</value></data>
-  <data name="ErrorNoPages" xml:space="preserve"><value>Mit dieser Seitenauswahl bleibt nichts zu drucken übrig.</value></data>
+  <data name="ErrorNoPages" xml:space="preserve"><value>Mit diesem Seitenbereich bleibt nichts zu drucken übrig.</value></data>
   <data name="ErrorEmptyPdf" xml:space="preserve"><value>Das PDF enthält keine Seiten.</value></data>
   <data name="ErrorPrinterGone" xml:space="preserve"><value>Der Drucker ist nicht mehr vorhanden. Bitte einen anderen auswählen.</value></data>
   <data name="ErrorNotFound" xml:space="preserve"><value>Die Datei oder der Ordner wurde nicht gefunden.</value></data>
@@ -136,15 +136,16 @@ Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt e
   <data name="GridBooklet" xml:space="preserve"><value>1x2</value></data>
   <data name="ErrorGrid" xml:space="preserve"><value>Die Angabe bei „Zeilen x Spalten“ passt nicht. Richtig ist zum Beispiel 2x3 oder nur eine Anzahl wie 6.</value></data>
   <data name="ErrorMillimetres" xml:space="preserve"><value>Bei „{0}“ bitte eine Zahl in Millimetern eingeben, zum Beispiel 8 oder 8,5.</value></data>
-  <data name="ErrorPages" xml:space="preserve"><value>Die Seitenangabe für {0} passt nicht. Richtig ist zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle Seiten.</value></data>
-  <data name="ErrorPagesMissing_One" xml:space="preserve"><value>{1} hat nur {0} Seite. Bitte die Angabe bei „Seiten“ ändern.</value></data>
-  <data name="ErrorPagesMissing_Other" xml:space="preserve"><value>{1} hat nur {0} Seiten. Bitte die Angabe bei „Seiten“ ändern.</value></data>
+  <data name="ErrorPages" xml:space="preserve"><value>Der Seitenbereich für {0} passt nicht. Richtig ist zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle Seiten.</value></data>
+  <data name="ErrorPagesMissing_One" xml:space="preserve"><value>{1} hat nur {0} Seite. Bitte den Seitenbereich ändern.</value></data>
+  <data name="ErrorPagesMissing_Other" xml:space="preserve"><value>{1} hat nur {0} Seiten. Bitte den Seitenbereich ändern.</value></data>
   <data name="BookletSidesHint" xml:space="preserve"><value>Damit sich die Broschüre richtig falten lässt, bei „Druckart“ bitte „{0}“ wählen.</value></data>
-  <data name="PagesUnclear" xml:space="preserve"><value>Seitenangabe passt nicht</value></data>
+  <data name="PagesUnclear" xml:space="preserve"><value>Seitenbereich passt nicht</value></data>
   <data name="PaperSingle_One" xml:space="preserve"><value>{0} Blatt, einseitig</value></data>
   <data name="PaperSingle_Other" xml:space="preserve"><value>{0} Blatt, einseitig</value></data>
   <data name="PaperDouble_One" xml:space="preserve"><value>{0} Blatt, vorn und hinten</value></data>
   <data name="PaperDouble_Other" xml:space="preserve"><value>{0} Blatt, vorn und hinten</value></data>
   <data name="BookletEmpty_One" xml:space="preserve"><value>Das Heft hat {1} Seiten, {0} davon bleibt leer.</value></data>
   <data name="BookletEmpty_Other" xml:space="preserve"><value>Das Heft hat {1} Seiten, {0} davon bleiben leer.</value></data>
+  <data name="PaperOpen" xml:space="preserve"><value>{0} bis {1} Blatt, je nach Drucker</value></data>
 </root>

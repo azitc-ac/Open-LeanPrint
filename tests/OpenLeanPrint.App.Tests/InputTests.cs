@@ -84,9 +84,17 @@ public class InputTests
     [InlineData(3, DuplexMode.Simplex, "3")]
     [InlineData(3, DuplexMode.LongEdge, "2")]
     [InlineData(6, DuplexMode.ShortEdge, "3")]
-    [InlineData(3, DuplexMode.Default, "3")]
+    [InlineData(1, DuplexMode.Default, "1")]
     public void Paper_is_counted_in_sheets(int printedSides, DuplexMode sides, string sheets) =>
         Assert.StartsWith(sheets + " ", PaperText.For(printedSides, sides));
+
+    [Fact]
+    public void Left_to_the_printer_the_paper_is_a_range()
+    {
+        string text = PaperText.For(5, DuplexMode.Default);
+        Assert.Contains("3", text);
+        Assert.Contains("5", text);
+    }
 
     [Theory]
     [InlineData(8, 0)]

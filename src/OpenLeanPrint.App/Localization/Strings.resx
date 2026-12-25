@@ -143,4 +143,5 @@ Windows will ask for administrator rights once - creating a printer queue requir
   <data name="PaperDouble_Other" xml:space="preserve"><value>{0} sheets, both sides</value></data>
   <data name="BookletEmpty_One" xml:space="preserve"><value>The booklet has {1} pages; {0} of them stays empty.</value></data>
   <data name="BookletEmpty_Other" xml:space="preserve"><value>The booklet has {1} pages; {0} of them stay empty.</value></data>
+  <data name="PaperOpen" xml:space="preserve"><value>{0} to {1} sheets, up to the printer</value></data>
 </root>

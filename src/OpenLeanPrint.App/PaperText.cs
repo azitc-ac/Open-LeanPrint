@@ -7,13 +7,14 @@ namespace OpenLeanPrint.App;
 internal static class PaperText
 {
     /// <summary>
-    /// The number of sheets of paper, or of printed sides where the printer's
-    /// own setting decides whether two of them share a sheet.
+    /// The number of sheets of paper, or the range where the printer's own
+    /// setting decides whether two printed sides share one.
     /// </summary>
     public static string For(int printedSides, DuplexMode sides) => sides switch
     {
         DuplexMode.Simplex => Strings.Count("PaperSingle", printedSides),
         DuplexMode.LongEdge or DuplexMode.ShortEdge => Strings.Count("PaperDouble", (printedSides + 1) / 2),
+        _ when printedSides > 1 => Strings.Format("PaperOpen", (printedSides + 1) / 2, printedSides),
         _ => Strings.Count("Sheets", printedSides),
     };
 
