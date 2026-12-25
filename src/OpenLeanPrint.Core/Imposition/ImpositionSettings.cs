@@ -104,6 +104,6 @@ public sealed record ImpositionSettings
         double contentW = sheet.Width - Margins.Left - Margins.Right - (Columns - 1) * GutterX;
         double contentH = sheet.Height - Margins.Top - Margins.Bottom - (Rows - 1) * GutterY;
         if (contentW <= 0 || contentH <= 0)
-            throw new ArgumentException("Margins/gutters leave no room for cells on this sheet.");
+            throw new KnownProblemException(KnownProblem.NoRoomForCells, "Margins/gutters leave no room for cells on this sheet.");
     }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="de-DE" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="PackageLanguage" Value="1031" />
+  <String Id="PackageDescription" Value="Dokumente sammeln und mehrere Seiten auf ein Blatt oder als Broschüre drucken." />
+  <String Id="NewerInstalled" Value="Eine neuere Version von Open-LeanPrint ist bereits installiert." />
+  <String Id="StartMenuDescription" Value="Mehrere Seiten auf ein Blatt drucken, mit Vorschau" />
+  <String Id="StartupDescription" Value="Dokumente aus anderen Programmen im Hintergrund übernehmen" />
+</WixLocalization>

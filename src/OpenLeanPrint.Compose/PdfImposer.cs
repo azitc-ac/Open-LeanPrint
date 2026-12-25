@@ -78,7 +78,7 @@ public sealed class PdfImposer
         }
 
         if (pages.Count == 0)
-            throw new ArgumentException("The page selection left no pages to impose.", nameof(selections));
+            throw new KnownProblemException(KnownProblem.NoPagesSelected, "The page selection left no pages to impose.", nameof(selections));
         return pages;
     }
 

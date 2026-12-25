@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using OpenLeanPrint.App.Localization;
 using OpenLeanPrint.Capture;
 using OpenLeanPrint.Compose;
 using OpenLeanPrint.Core;
@@ -42,12 +43,12 @@ public partial class MainWindow : Window
         public override string ToString() => Label;
     }
 
-    private static readonly DuplexChoice[] DuplexChoices =
+    private readonly DuplexChoice[] DuplexChoices =
     {
-        new("Printer default", DuplexMode.Default),
-        new("Single-sided", DuplexMode.Simplex),
-        new("Two-sided, long edge", DuplexMode.LongEdge),
-        new("Two-sided, short edge", DuplexMode.ShortEdge),
+        new(Strings.Get("DuplexDefault"), DuplexMode.Default),
+        new(Strings.Get("DuplexSimplex"), DuplexMode.Simplex),
+        new(Strings.Get("DuplexLong"), DuplexMode.LongEdge),
+        new(Strings.Get("DuplexShort"), DuplexMode.ShortEdge),
     };
 
     private readonly ObservableCollection<JobItem> _jobs = new();
@@ -145,7 +146,7 @@ public partial class MainWindow : Window
         // an installer starts the app and hands it its own token.
         if (App.RunningElevated)
             Loaded += (_, _) => StatusText.Text =
-                "Running as administrator. Nothing here needs that - close it and start it normally.";
+                Strings.Get("RunningElevated");
 
         // "OpenLeanPrint a.pdf b.pdf" (or "Open with…") starts with a filled pool.
         var startupFiles = Environment.GetCommandLineArgs().Skip(1)
@@ -223,8 +224,7 @@ public partial class MainWindow : Window
         {
             e.Cancel = true;
             Hide();
-            _tray.Notify("Still collecting",
-                         "The pool is empty and Open-LeanPrint keeps collecting. Double-click the tray icon to bring it back.");
+            _tray.Notify(Strings.Get("StillCollectingTitle"), Strings.Get("StillCollecting"));
             return;
         }
         base.OnClosing(e);
@@ -360,7 +360,7 @@ public partial class MainWindow : Window
             }
             catch (Exception ex)
             {
-                StatusText.Text = $"Could not watch {folder}: {ex.Message}";
+                StatusText.Text = Strings.Format("CannotWatch", folder, ErrorText.For(ex));
             }
         }
 
@@ -372,19 +372,19 @@ public partial class MainWindow : Window
         try
         {
             _service.Start();
-            StatusText.Text = $"Listening for print jobs on port {_service.Port}.";
+            StatusText.Text = Strings.Format("Listening", _service.Port);
         }
         catch (Exception)
         {
             // Normally the Windows service already owns the port - then it does
             // the listening and the watchers feed the pool.
             StatusText.Text = PrinterSetup.IsCaptureServiceRunning()
-                ? "Collecting jobs from the Open-LeanPrint service."
-                : $"Port {CaptureService.DefaultPort} is in use by something else; watching the capture folders.";
+                ? Strings.Get("CollectingFromService")
+                : Strings.Format("PortInUse", CaptureService.DefaultPort);
         }
 
         if (skipped > 0)
-            StatusText.Text += $" {skipped} older captured jobs were left in the folder.";
+            StatusText.Text += " " + Strings.Format("OlderJobsLeft", skipped);
     }
 
     /// <summary>
@@ -444,7 +444,7 @@ public partial class MainWindow : Window
         DiscardCapturedFile(full);
 
         if (_showOnCapture && !wasWaiting) RestoreFromTray();
-        else if (!IsVisible) _tray.Notify("Job collected", Path.GetFileName(path));
+        else if (!IsVisible) _tray.Notify(Strings.Get("JobCollectedTitle"), Path.GetFileName(path));
     }
 
     /// <summary>
@@ -510,8 +510,8 @@ public partial class MainWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = "Add PDFs to the job pool",
-            Filter = "PDF documents (*.pdf)|*.pdf|All files (*.*)|*.*",
+            Title = Strings.Get("AddPdfsTitle"),
+            Filter = Strings.Get("FilterPdfAll"),
             Multiselect = true,
         };
         if (dialog.ShowDialog(this) != true) return;
@@ -537,12 +537,13 @@ public partial class MainWindow : Window
             catch (Exception ex)
             {
                 // One unreadable file must not lose the others.
-                failed.Add($"{Path.GetFileName(path)}: {ex.Message}");
+                failed.Add($"{Path.GetFileName(path)}: {ErrorText.ForPdf(ex)}");
+                App.Log($"could not add a file: {ex.GetType().Name}: {ex.Message}");
             }
         }
 
         if (failed.Count > 0)
-            MessageBox.Show(this, string.Join(Environment.NewLine, failed), "Could not add every file",
+            MessageBox.Show(this, string.Join(Environment.NewLine, failed), Strings.Get("AddFailedTitle"),
                             MessageBoxButton.OK, MessageBoxImage.Warning);
 
         if (JobList.SelectedIndex < 0 && _jobs.Count > 0) JobList.SelectedIndex = 0;
@@ -718,7 +719,7 @@ public partial class MainWindow : Window
     private void ShowGrid()
     {
         _suppressGridEdit = true;
-        GridBox.Text = _booklet ? "2-up" : NUpGrid.Format(_rows, _columns);
+        GridBox.Text = _booklet ? Strings.Get("GridBooklet") : NUpGrid.Format(_rows, _columns);
         GridBox.IsEnabled = !_booklet;
         GridBox.Foreground = SystemColors.ControlTextBrush;
         _suppressGridEdit = false;
@@ -790,7 +791,8 @@ public partial class MainWindow : Window
             GutterY = gutter,
         };
 
-        StatusText.Text = "Imposing…";
+        StatusText.Text = Strings.Get("Imposing");
+        string? failure = null;
         try
         {
             var (imposed, sheets, layout) = await Task.Run(() =>
@@ -828,11 +830,13 @@ public partial class MainWindow : Window
             _sheetCount = 0;
             _layout = null;
             PreviewImage.Source = null;
-            StatusText.Text = ex.Message;
+            StatusText.Text = failure = ErrorText.For(ex);
         }
         finally
         {
             if (ReferenceEquals(_work, cancellation)) UpdateControls();
+            // UpdateControls writes the usual summary; the reason there is no sheet matters more.
+            if (failure is not null) StatusText.Text = failure;
         }
     }
 
@@ -872,24 +876,24 @@ public partial class MainWindow : Window
         int pageNumber = hit.Source.PageIndex + 1;
 
         var menu = new ContextMenu { PlacementTarget = PreviewImage };
-        var remove = new MenuItem { Header = $"Remove page {pageNumber} of {job.Name}" };
+        var remove = new MenuItem { Header = Strings.Format("RemovePage", pageNumber, job.Name) };
         remove.Click += (_, _) => RemovePage(job, pageNumber);
         menu.Items.Add(remove);
 
-        var rotate = new MenuItem { Header = $"Turn page {pageNumber} by 90°" };
+        var rotate = new MenuItem { Header = Strings.Format("TurnPage", pageNumber) };
         rotate.Click += (_, _) => RotatePage(job, pageNumber, 90);
         menu.Items.Add(rotate);
 
         if (job.Rotations.ContainsKey(pageNumber))
         {
-            var straighten = new MenuItem { Header = $"Put page {pageNumber} back upright" };
+            var straighten = new MenuItem { Header = Strings.Format("StraightenPage", pageNumber) };
             straighten.Click += (_, _) => RotatePage(job, pageNumber, 0, absolute: true);
             menu.Items.Add(straighten);
         }
 
         if (!job.Pages.IsAll)
         {
-            var restore = new MenuItem { Header = $"Restore all pages of {job.Name}" };
+            var restore = new MenuItem { Header = Strings.Format("RestorePages", job.Name) };
             restore.Click += (_, _) => SetJobPages(job, PageSelection.All);
             menu.Items.Add(restore);
         }
@@ -929,7 +933,7 @@ public partial class MainWindow : Window
             .Sum(other => Enumerable.Range(1, other.PageCount).Count(other.Pages.Includes));
         if (remaining == 0)
         {
-            StatusText.Text = "That is the last page left - remove the job instead.";
+            StatusText.Text = Strings.Get("LastPage");
             return;
         }
 
@@ -993,7 +997,7 @@ public partial class MainWindow : Window
         string name = ProfileBox.Text.Trim();
         if (name.Length == 0)
         {
-            StatusText.Text = "Type a name for the profile first.";
+            StatusText.Text = Strings.Get("ProfileNameMissing");
             return;
         }
 
@@ -1019,7 +1023,7 @@ public partial class MainWindow : Window
         else _profiles.Add(profile);
 
         ProfileBox.SelectedItem = profile;
-        StatusText.Text = $"Saved the profile “{name}”.";
+        StatusText.Text = Strings.Format("ProfileSaved", name);
     }
 
     private void DeleteProfile_Click(object sender, RoutedEventArgs e)
@@ -1028,7 +1032,7 @@ public partial class MainWindow : Window
 
         _profiles.Remove(profile);
         ProfileBox.Text = string.Empty;
-        StatusText.Text = $"Deleted the profile “{profile.Name}”.";
+        StatusText.Text = Strings.Format("ProfileDeleted", profile.Name);
     }
 
     // ---------- the virtual printer ----------
@@ -1046,8 +1050,8 @@ public partial class MainWindow : Window
             if (PrinterSetup.IsRegistered())
             {
                 StatusText.Text = PrinterSetup.Unregister()
-                    ? "Removed the Open-LeanPrint printer."
-                    : "The printer was not removed.";
+                    ? Strings.Get("PrinterRemoved")
+                    : Strings.Get("PrinterNotRemoved");
             }
             else
             {
@@ -1090,18 +1094,18 @@ public partial class MainWindow : Window
             SetCollecting(true);
             if (!_service.IsRunning || !CaptureService.IsAnswering(_service.Port))
             {
-                StatusText.Text = "Nothing is listening for print jobs, so the printer cannot be created yet.";
+                StatusText.Text = Strings.Get("NothingListening");
                 return;
             }
             port = _service.Port;
         }
 
-        StatusText.Text = "Creating the printer…";
+        StatusText.Text = Strings.Get("CreatingPrinter");
         StatusText.Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
 
         StatusText.Text = PrinterSetup.Register(port)
-            ? "The Open-LeanPrint printer is ready - print to it from any application."
-            : "The printer was not created. Administrator rights are needed for that one step.";
+            ? Strings.Get("PrinterReady")
+            : Strings.Get("PrinterNotCreated");
     }
 
     /// <summary>
@@ -1129,10 +1133,8 @@ public partial class MainWindow : Window
         App.Log("no virtual printer found; asking whether to create one");
         var answer = MessageBox.Show(
             this,
-            "Open-LeanPrint can add its virtual printer now, so you can print into it from any " +
-            "application.\n\nWindows will ask for administrator rights once - creating a printer " +
-            "queue requires them.",
-            "Set up the virtual printer",
+            Strings.Get("OfferPrinter"),
+            Strings.Get("OfferPrinterTitle"),
             MessageBoxButton.YesNo,
             MessageBoxImage.Question);
 
@@ -1143,8 +1145,8 @@ public partial class MainWindow : Window
 
     private void UpdatePrinterSetupButton() =>
         PrinterSetupButton.Content = PrinterSetup.IsRegistered()
-            ? "Remove virtual printer"
-            : "Set up virtual printer…";
+            ? Strings.Get("RemovePrinter")
+            : Strings.Get("SetupPrinter");
 
     /// <summary>
     /// Turns the preview to the first sheet carrying a job. Without it, selecting
@@ -1201,7 +1203,7 @@ public partial class MainWindow : Window
         if (_imposed is null) return false;
         if (PrinterBox.SelectedItem is not string printer)
         {
-            MessageBox.Show(this, "Choose a printer first.", "Open-LeanPrint",
+            MessageBox.Show(this, Strings.Get("ChoosePrinter"), "Open-LeanPrint",
                             MessageBoxButton.OK, MessageBoxImage.Information);
             return false;
         }
@@ -1209,7 +1211,7 @@ public partial class MainWindow : Window
         byte[] pdf = _imposed;
         PrintButton.IsEnabled = false;
         PrintCloseButton.IsEnabled = false;
-        StatusText.Text = $"Printing to \"{printer}\"…";
+        StatusText.Text = Strings.Format("PrintingTo", printer);
         try
         {
             var duplex = SelectedDuplex();
@@ -1223,21 +1225,21 @@ public partial class MainWindow : Window
             // asked for: they differ when the printer cannot do it, and the user
             // has no other way to tell from inside the app.
             string sides = report.DuplexUnsupported
-                ? " This printer cannot print two-sided, so it went out single-sided."
+                ? Strings.Get("SidesUnsupported")
                 : report.Duplex switch
                 {
-                    DuplexMode.Simplex => " Single-sided.",
-                    DuplexMode.LongEdge => " Two-sided, flipped on the long edge.",
-                    DuplexMode.ShortEdge => " Two-sided, flipped on the short edge.",
-                    _ => " Sides left to the printer's own setting.",
+                    DuplexMode.Simplex => Strings.Get("SidesSimplex"),
+                    DuplexMode.LongEdge => Strings.Get("SidesLong"),
+                    DuplexMode.ShortEdge => Strings.Get("SidesShort"),
+                    _ => Strings.Get("SidesPrinter"),
                 };
-            StatusText.Text = $"Sent {report.Sheets} sheet(s) to \"{report.PrinterName}\" " +
-                              $"({string.Join("/", report.PaperNames)})." + sides;
+            StatusText.Text = Strings.Count("Sent", report.Sheets, report.PrinterName,
+                                            string.Join("/", report.PaperNames)) + " " + sides;
             return true;
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Printing failed", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, ErrorText.For(ex), Strings.Get("PrintFailedTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
             UpdateControls();
             return false;
         }
@@ -1258,23 +1260,35 @@ public partial class MainWindow : Window
 
         var dialog = new SaveFileDialog
         {
-            Title = "Save the imposed PDF",
-            Filter = "PDF documents (*.pdf)|*.pdf",
+            Title = Strings.Get("SavePdfTitle"),
+            Filter = Strings.Get("FilterPdf"),
             FileName = suggested,
             DefaultExt = ".pdf",
         };
         if (dialog.ShowDialog(this) != true) return;
 
-        File.WriteAllBytes(dialog.FileName, _imposed);
-        StatusText.Text = $"Saved {Path.GetFileName(dialog.FileName)} ({_imposed.Length:N0} bytes).";
+        try
+        {
+            File.WriteAllBytes(dialog.FileName, _imposed);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, ErrorText.For(ex), Strings.Get("SavePdfTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        StatusText.Text = Strings.Format("Saved", Path.GetFileName(dialog.FileName), _imposed.Length);
     }
 
     // ---------- ui state ----------
 
-    private string LayoutTag() => _booklet ? "booklet" : $"{_rows}x{_columns}up";
+    private string LayoutTag() => _booklet
+        ? Strings.Get("FileTagBooklet")
+        : Strings.Format("FileTagGrid", _rows, _columns);
 
     private string LayoutDescription() =>
-        _booklet ? $"booklet on {PaperBox.SelectedItem}" : $"{_rows}×{_columns}-up on {PaperBox.SelectedItem}";
+        _booklet
+            ? Strings.Format("OnPaperBooklet", PaperBox.SelectedItem)
+            : Strings.Format("OnPaperGrid", _rows, _columns, PaperBox.SelectedItem);
 
     private void UpdateControls()
     {
@@ -1296,23 +1310,21 @@ public partial class MainWindow : Window
         PrevSheet.IsEnabled = hasSheets && _sheetIndex > 0;
         NextSheet.IsEnabled = hasSheets && _sheetIndex < _sheetCount - 1;
 
-        SheetLabel.Text = hasSheets ? $"Sheet {_sheetIndex + 1} of {_sheetCount}" : "—";
+        SheetLabel.Text = hasSheets ? Strings.Format("SheetOf", _sheetIndex + 1, _sheetCount) : "—";
         PreviewTip.Visibility = hasSheets ? Visibility.Visible : Visibility.Hidden;
 
         if (!hasJobs)
         {
-            StatusText.Text = "No jobs yet.";
+            StatusText.Text = Strings.Get("NoJobs");
             return;
         }
 
         int pages = _jobs.Sum(job => job.Pages.IsAll
             ? job.PageCount
             : Enumerable.Range(1, job.PageCount).Count(job.Pages.Includes));
-        string jobWord = _jobs.Count == 1 ? "job" : "jobs";
-        string pageWord = pages == 1 ? "page" : "pages";
-        string sheetWord = _sheetCount == 1 ? "sheet" : "sheets";
+        string pool = $"{Strings.Count("Jobs", _jobs.Count)} · {Strings.Count("Pages", pages)}";
         StatusText.Text = hasSheets
-            ? $"{_jobs.Count} {jobWord} · {pages} {pageWord} → {_sheetCount} {sheetWord} · {LayoutDescription()}"
-            : $"{_jobs.Count} {jobWord} · {pages} {pageWord}";
+            ? $"{pool} → {Strings.Count("Sheets", _sheetCount)} · {LayoutDescription()}"
+            : pool;
     }
 }

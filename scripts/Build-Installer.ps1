@@ -19,6 +19,10 @@
     Where to copy the finished .msi. Default: dist\ in the repository root,
     which is git-ignored. The file is pinned so a synced folder keeps it local.
 
+.PARAMETER Culture
+    Language of the installer's own dialogs: en-US (default) or de-DE. The app
+    inside is the same either way and follows the Windows display language.
+
 .PARAMETER CertificateSubject
     Sign the installer with this certificate from your store, e.g.
     "CN=Your Name". Unsigned installers make Windows SmartScreen
@@ -31,6 +35,8 @@
 param(
     [string]$Runtime,
     [string]$Output,
+    [ValidateSet("en-US", "de-DE")]
+    [string]$Culture = "en-US",
     [string]$CertificateSubject
 )
 
@@ -58,6 +64,7 @@ $stamp = "{0}.{1}" -f ($now - [datetime]"2026-01-01").Days, ($now.Hour * 60 + $n
 
 Write-Host "Building the Open-LeanPrint installer" -ForegroundColor Cyan
 Write-Host "  runtime : $Runtime"
+Write-Host "  language: $Culture"
 
 # --- 1. the app itself ------------------------------------------------------
 if (Test-Path $publish) { Remove-Item $publish -Recurse -Force }
@@ -98,9 +105,11 @@ Write-Host "  build   : $stamp   (in the file version, so installing replaces th
 # upgrading impossible (Windows skips a package whose code is already installed
 # and refuses with 1638), and one that changes per build makes the uninstall GUID
 # a moving target. Same family prefix as the upgrade code, version spelled out in
-# the last group.
+# the last group. The German package is a product of its own to Windows, hence
+# its own family - with the same code it could not replace the English one.
+$family = if ($Culture -eq "de-DE") { "7422" } else { "7421" }
 $parts = ($version -split "[.+-]")[0..2] | ForEach-Object { "{0:0000}" -f [int]$_ }
-$productCode = "6f4c6e50-7072-696e-7421-{0}" -f ($parts -join "")
+$productCode = "6f4c6e50-7072-696e-$family-{0}" -f ($parts -join "")
 Write-Host "  product : {$($productCode.ToUpperInvariant())}"
 
 # The package platform decides where ProgramFiles6432Folder points: an x86
@@ -113,7 +122,7 @@ $platform = switch -Wildcard ($Runtime) {
 Write-Host "  platform: $platform"
 
 dotnet build (Join-Path $installer "OpenLeanPrint.Installer.wixproj") `
-    --configuration Release -v minimal -p:ProductVersion=$version -p:ProductCode=$productCode -p:Platform=$platform
+    --configuration Release -v minimal -p:ProductVersion=$version -p:ProductCode=$productCode -p:Platform=$platform -p:Cultures=$Culture
 if ($LASTEXITCODE -ne 0) { throw "The WiX build failed." }
 
 $msi = Get-ChildItem (Join-Path $installer "bin") -Recurse -Filter "OpenLeanPrint.msi" |
@@ -121,7 +130,8 @@ $msi = Get-ChildItem (Join-Path $installer "bin") -Recurse -Filter "OpenLeanPrin
 if (-not $msi) { throw "No .msi was produced." }
 
 New-Item -ItemType Directory -Force -Path $Output | Out-Null
-$target = Join-Path $Output "Open-LeanPrint-$Runtime.msi"
+$suffix = if ($Culture -eq "en-US") { "" } else { "-" + $Culture.Substring(0, 2) }
+$target = Join-Path $Output "Open-LeanPrint-$Runtime$suffix.msi"
 Copy-Item $msi.FullName $target -Force
 
 # --- 4. signing -------------------------------------------------------------

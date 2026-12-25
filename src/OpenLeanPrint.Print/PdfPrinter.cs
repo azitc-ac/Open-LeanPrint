@@ -2,6 +2,8 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Printing;
 using System.Runtime.Versioning;
+using KnownProblem = OpenLeanPrint.Core.KnownProblem;
+using KnownProblemException = OpenLeanPrint.Core.KnownProblemException;
 
 namespace OpenLeanPrint.Print;
 
@@ -51,12 +53,13 @@ public static class PdfPrinter
 
         var sheets = PdfRasterizer.PageSizes(imposedPdf);
         if (sheets.Count == 0)
-            throw new ArgumentException("The PDF contains no pages.", nameof(imposedPdf));
+            throw new KnownProblemException(KnownProblem.EmptyDocument, "The PDF contains no pages.", nameof(imposedPdf));
 
         using var doc = new PrintDocument();
         doc.PrinterSettings.PrinterName = printerName;
         if (!doc.PrinterSettings.IsValid)
-            throw new ArgumentException(
+            throw new KnownProblemException(
+                KnownProblem.PrinterNotInstalled,
                 $"Printer '{printerName}' is not installed. Installed: {string.Join(", ", InstalledPrinters())}.",
                 nameof(printerName));
 

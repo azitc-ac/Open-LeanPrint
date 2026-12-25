@@ -9,6 +9,9 @@
   <PropertyGroup>
     <OutputType>Package</OutputType>
     <OutputName>OpenLeanPrint</OutputName>
+    <!-- One package per language: Windows Installer cannot choose its texts by
+         itself. The app inside is the same and follows Windows. -->
+    <Cultures Condition="'$(Cultures)' == ''">en-US</Cultures>
     <!-- Overridden by scripts\Build-Installer.ps1 so the package version
          matches the app it wraps. -->
     <ProductVersion Condition="'$(ProductVersion)' == ''">0.3.1</ProductVersion>

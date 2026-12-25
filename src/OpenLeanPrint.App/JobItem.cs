@@ -1,6 +1,7 @@
 // WPF implicitly imports System.Windows.Shapes, whose Path would clash with
 // System.IO.Path - the alias keeps the file-system one unambiguous.
 using System.ComponentModel;
+using OpenLeanPrint.App.Localization;
 using OpenLeanPrint.Core;
 using Path = System.IO.Path;
 
@@ -40,9 +41,9 @@ public sealed class JobItem : INotifyPropertyChanged
     {
         get
         {
-            string pages = PageCount == 1 ? "1 page" : $"{PageCount} pages";
-            if (!_pages.IsAll) pages += $" · printing {_pages}";
-            if (Rotations.Count > 0) pages += $" · {Rotations.Count} turned";
+            string pages = Strings.Count("Pages", PageCount);
+            if (!_pages.IsAll) pages += " · " + Strings.Format("Printing", _pages);
+            if (Rotations.Count > 0) pages += " · " + Strings.Format("Turned", Rotations.Count);
             return pages;
         }
     }

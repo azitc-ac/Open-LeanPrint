@@ -50,4 +50,4 @@ jobs:
       # Same test suite as Linux, but here the GDI+/spooler tests actually run
       # instead of skipping.
       - name: Test
-        run: dotnet test OpenLeanPrint.sln --configuration Release
+        run: dotnet test OpenLeanPrint.Windows.sln --configuration Release

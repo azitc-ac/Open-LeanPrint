@@ -36,7 +36,7 @@ public class PdfPrinterTests
     [WindowsFact]
     public void Print_RejectsAnUnknownPrinter()
     {
-        var ex = Assert.Throws<ArgumentException>(() =>
+        var ex = Assert.ThrowsAny<ArgumentException>(() =>
             PdfPrinter.Print(OnePagePdf(), "No Such Printer 4711"));
 
         Assert.Contains("not installed", ex.Message, StringComparison.OrdinalIgnoreCase);

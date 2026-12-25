@@ -193,7 +193,7 @@ public class NUpImposerTests
             SheetSize = PaperSizes.A4,
             Margins = PtMargins.Uniform(1000),
         };
-        Assert.Throws<ArgumentException>(() =>
+        Assert.ThrowsAny<ArgumentException>(() =>
             new NUpImposer().Impose(new[] { Page(PaperSizes.A4) }, settings));
     }
 }

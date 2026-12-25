@@ -19,7 +19,16 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>Assets\OpenLeanPrint.ico</ApplicationIcon>
+    <!-- The texts in Strings.resx are English and need no satellite of their own.
+         Only the languages listed here are published; without the list the
+         framework brings a dozen folders of its own. -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
   </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OpenLeanPrint.App.Tests" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- WinForms' implicit usings would make Application, MessageBox, Point and

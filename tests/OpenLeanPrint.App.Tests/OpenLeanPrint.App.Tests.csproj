@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Tests for the desktop app, so far for its texts. Needs the Windows Desktop
+    SDK like the app itself and is therefore only in OpenLeanPrint.Windows.sln.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenLeanPrint.App\OpenLeanPrint.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The tests read the sources: a text typed straight into them would never be translated. -->
+    <AssemblyMetadata Include="AppSources" Value="$(MSBuildThisFileDirectory)..\..\src\OpenLeanPrint.App" />
+    <AssemblyMetadata Include="InstallerSources" Value="$(MSBuildThisFileDirectory)..\..\installer" />
+  </ItemGroup>
+
+</Project>

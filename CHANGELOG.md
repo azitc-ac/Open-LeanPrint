@@ -4,6 +4,27 @@ All notable changes to Open-LeanPrint. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **German.** The whole window, tooltips, messages, the tray menu and the
+  installer. The app follows the Windows display language and falls back to
+  English. Failures a user can do something about — no room left on the sheet, a
+  file open elsewhere, a printer that is gone — are explained in a sentence
+  instead of the library's own message.
+
+### Changed
+
+- The status text has a line of its own above the buttons. Next to them, longer
+  messages were cut off, among them the reason why there is no sheet.
+- Labels stay with their box when the toolbar wraps.
+
+### Fixed
+
+- The reason a layout is impossible was overwritten right away by the usual
+  summary. It now stays until the settings change.
+- Saving a PDF over a file that is open in another program showed a raw error.
 ## [0.4.2] — 2026-08-25
 
 ### Fixed

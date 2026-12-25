@@ -3,6 +3,7 @@ using System.IO;
 using System.Security.Principal;
 using System.Windows;
 using System.Windows.Threading;
+using OpenLeanPrint.App.Localization;
 using Path = System.IO.Path;
 
 namespace OpenLeanPrint.App;
@@ -150,7 +151,7 @@ public partial class App : Application
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Log($"unhandled: {e.Exception}");
-        MessageBox.Show(e.Exception.Message, "Open-LeanPrint", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(ErrorText.For(e.Exception), "Open-LeanPrint", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 }

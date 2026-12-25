@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The installer's own texts. Its dialogs come translated from the WiX UI extension. -->
+<WixLocalization Culture="en-US" Codepage="1252" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="PackageLanguage" Value="1033" />
+  <String Id="PackageDescription" Value="Pool print jobs, impose them N-up or as a booklet, and print the result." />
+  <String Id="NewerInstalled" Value="A newer version of Open-LeanPrint is already installed." />
+  <String Id="StartMenuDescription" Value="Pool print jobs and put several pages on one sheet" />
+  <String Id="StartupDescription" Value="Collect print jobs in the background" />
+</WixLocalization>

@@ -30,14 +30,17 @@
   <Package Name="Open-LeanPrint"
            Manufacturer="Alexander Zarenko"
            Version="$(ProductVersion)"
+           Language="!(loc.PackageLanguage)"
            ProductCode="$(ProductCode)"
            UpgradeCode="6f4c6e50-7072-696e-7420-4f70656e4c50"
            Scope="perMachine"
            Compressed="yes">
 
-    <SummaryInformation Description="Pool print jobs, impose them N-up or as a booklet, and print the result." />
-    <MajorUpgrade AllowSameVersionUpgrades="yes"
-                  DowngradeErrorMessage="A newer version of Open-LeanPrint is already installed." />
+    <SummaryInformation Description="!(loc.PackageDescription)" />
+    <!-- IgnoreLanguage: the German package has to replace the English one and
+         the other way round, or both would be installed side by side. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" IgnoreLanguage="yes"
+                  DowngradeErrorMessage="!(loc.NewerInstalled)" />
     <MediaTemplate EmbedCab="yes" />
 
     <Icon Id="AppIcon" SourceFile="..\src\OpenLeanPrint.App\Assets\OpenLeanPrint.ico" />
@@ -97,7 +100,7 @@
       <Component Directory="ProgramMenuFolder" Guid="a1f2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d">
         <Shortcut Id="StartMenuShortcut"
                   Name="Open-LeanPrint"
-                  Description="Pool print jobs and put several pages on one sheet"
+                  Description="!(loc.StartMenuDescription)"
                   Target="[INSTALLFOLDER]OpenLeanPrint.exe"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="AppIcon" />
@@ -110,7 +113,7 @@
       <Component Directory="StartupFolder" Guid="b2e3d4c5-6f7a-4b8c-9d0e-1f2a3b4c5d6e">
         <Shortcut Id="StartupShortcut"
                   Name="Open-LeanPrint"
-                  Description="Collect print jobs in the background"
+                  Description="!(loc.StartupDescription)"
                   Target="[INSTALLFOLDER]OpenLeanPrint.exe"
                   Arguments="--tray"
                   WorkingDirectory="INSTALLFOLDER"

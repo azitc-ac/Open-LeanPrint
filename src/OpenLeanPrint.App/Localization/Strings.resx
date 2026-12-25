@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddPdfs" xml:space="preserve"><value>Add PDFs…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Collect" xml:space="preserve"><value>Collect captured jobs</value></data>
+  <data name="CollectTip" xml:space="preserve"><value>Run the virtual printer service and add every job you print to the pool</value></data>
+  <data name="SetupPrinter" xml:space="preserve"><value>Set up virtual printer…</value></data>
+  <data name="RemovePrinter" xml:space="preserve"><value>Remove virtual printer</value></data>
+  <data name="SetupPrinterTip" xml:space="preserve"><value>Creates the Windows printer queue that feeds OpenLeanPrint. Needs administrator rights once.</value></data>
+  <data name="Layout" xml:space="preserve"><value>Layout</value></data>
+  <data name="LayoutTip" xml:space="preserve"><value>How many pages go on one sheet. These buttons are the usual choices and simply fill in the Grid box next to them.</value></data>
+  <data name="OneUp" xml:space="preserve"><value>1-up</value></data>
+  <data name="TwoUp" xml:space="preserve"><value>2-up</value></data>
+  <data name="TwoUpTip" xml:space="preserve"><value>Two pages per sheet: stacked and turned sideways, which fills the sheet. Side by side upright is 1x2 in the Grid box.</value></data>
+  <data name="FourUp" xml:space="preserve"><value>4-up</value></data>
+  <data name="NineUp" xml:space="preserve"><value>9-up</value></data>
+  <data name="Booklet" xml:space="preserve"><value>Booklet</value></data>
+  <data name="Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="GridTip" xml:space="preserve"><value>Pages per sheet, as rows × columns: 2x2 puts four pages on a sheet — the same thing the 4-up button does. Type anything the buttons do not cover, such as 2x3, 1x4, or just a count like 6. The box always shows the layout in force, which is why choosing 4-up writes 2x2 here.</value></data>
+  <data name="Paper" xml:space="preserve"><value>Paper</value></data>
+  <data name="Margin" xml:space="preserve"><value>Margin</value></data>
+  <data name="MarginTip" xml:space="preserve"><value>The blank border around the whole sheet. Leave 10 mm or more if the sheets are to be stapled or punched.</value></data>
+  <data name="Gutter" xml:space="preserve"><value>Gutter</value></data>
+  <data name="GutterTip" xml:space="preserve"><value>The space between the pages on a sheet. Margin is the border around the outside, gutter is the gap in the middle - with a 1x1 layout it does nothing at all.</value></data>
+  <data name="PageBorders" xml:space="preserve"><value>Page borders</value></data>
+  <data name="PageBordersTip" xml:space="preserve"><value>Draws a thin frame around every page. Without one, four pages on a sheet with white space between them read as a single crowded page.</value></data>
+  <data name="Watermark" xml:space="preserve"><value>Watermark</value></data>
+  <data name="WatermarkTip" xml:space="preserve"><value>Text drawn diagonally across every sheet, e.g. DRAFT. Empty means none.</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="ProfileTip" xml:space="preserve"><value>Pick a saved layout, or type a name and press Save to keep the current one.</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="DeleteProfileTip" xml:space="preserve"><value>Delete the selected profile</value></data>
+  <data name="PrintClose" xml:space="preserve"><value>Print and close</value></data>
+  <data name="PrintCloseTip" xml:space="preserve"><value>Print, empty the pool and put the window away. The usual end of a job: what you have printed is done with.</value></data>
+  <data name="Print" xml:space="preserve"><value>Print</value></data>
+  <data name="PrintTip" xml:space="preserve"><value>Print and leave everything as it is - for a second copy, or another printer.</value></data>
+  <data name="SidesTip" xml:space="preserve"><value>Long edge is the usual choice for upright sheets - the back reads like the next page of a book. Booklets need short edge instead: their sheets are landscape, so flipping the long edge prints every second side upside down. What was actually applied is reported after printing.</value></data>
+  <data name="Sides" xml:space="preserve"><value>Sides</value></data>
+  <data name="Printer" xml:space="preserve"><value>Printer</value></data>
+  <data name="SavePdf" xml:space="preserve"><value>Save PDF…</value></data>
+  <data name="NoJobs" xml:space="preserve"><value>No jobs yet.</value></data>
+  <data name="JobPool" xml:space="preserve"><value>Job pool</value></data>
+  <data name="JobPoolHint" xml:space="preserve"><value>One entry per PDF. They are laid onto shared sheets in this order — use ↑ ↓ to change it. Select one to choose which of its pages to print; the preview jumps to it.</value></data>
+  <data name="Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="PagesTip" xml:space="preserve"><value>Which pages of the selected job to print, e.g. 1-4,7 or 3-. Empty means all.</value></data>
+  <data name="MoveUpTip" xml:space="preserve"><value>Move job up</value></data>
+  <data name="MoveDownTip" xml:space="preserve"><value>Move job down</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="RemoveFromPool" xml:space="preserve"><value>Remove from the pool</value></data>
+  <data name="PrintAllPages" xml:space="preserve"><value>Print all pages of this job</value></data>
+  <data name="EmptyPool" xml:space="preserve"><value>Empty the pool</value></data>
+  <data name="EmptyPoolHint" xml:space="preserve"><value>Drop PDFs here, or use Add PDFs — or switch on “Collect captured jobs” and print from any application. Several jobs are combined onto shared sheets, in this order.</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>The imposed sheet appears here.</value></data>
+  <data name="PreviewTip" xml:space="preserve"><value>Right-click a page in the preview to remove or turn it.</value></data>
+  <data name="DuplexDefault" xml:space="preserve"><value>Printer default</value></data>
+  <data name="DuplexSimplex" xml:space="preserve"><value>Single-sided</value></data>
+  <data name="DuplexLong" xml:space="preserve"><value>Two-sided, long edge</value></data>
+  <data name="DuplexShort" xml:space="preserve"><value>Two-sided, short edge</value></data>
+  <data name="RunningElevated" xml:space="preserve"><value>Running as administrator. Nothing here needs that - close it and start it normally.</value></data>
+  <data name="StillCollectingTitle" xml:space="preserve"><value>Still collecting</value></data>
+  <data name="StillCollecting" xml:space="preserve"><value>The pool is empty and Open-LeanPrint keeps collecting. Double-click the tray icon to bring it back.</value></data>
+  <data name="CannotWatch" xml:space="preserve"><value>Could not watch {0}: {1}</value></data>
+  <data name="Listening" xml:space="preserve"><value>Listening for print jobs on port {0}.</value></data>
+  <data name="CollectingFromService" xml:space="preserve"><value>Collecting jobs from the Open-LeanPrint service.</value></data>
+  <data name="PortInUse" xml:space="preserve"><value>Port {0} is in use by something else; watching the capture folders.</value></data>
+  <data name="OlderJobsLeft" xml:space="preserve"><value>{0} older captured jobs were left in the folder.</value></data>
+  <data name="JobCollectedTitle" xml:space="preserve"><value>Job collected</value></data>
+  <data name="AddPdfsTitle" xml:space="preserve"><value>Add PDFs to the job pool</value></data>
+  <data name="FilterPdfAll" xml:space="preserve"><value>PDF documents (*.pdf)|*.pdf|All files (*.*)|*.*</value></data>
+  <data name="FilterPdf" xml:space="preserve"><value>PDF documents (*.pdf)|*.pdf</value></data>
+  <data name="AddFailedTitle" xml:space="preserve"><value>Could not add every file</value></data>
+  <data name="Imposing" xml:space="preserve"><value>Imposing…</value></data>
+  <data name="RemovePage" xml:space="preserve"><value>Remove page {0} of {1}</value></data>
+  <data name="TurnPage" xml:space="preserve"><value>Turn page {0} by 90°</value></data>
+  <data name="StraightenPage" xml:space="preserve"><value>Put page {0} back upright</value></data>
+  <data name="RestorePages" xml:space="preserve"><value>Restore all pages of {0}</value></data>
+  <data name="LastPage" xml:space="preserve"><value>That is the last page left - remove the job instead.</value></data>
+  <data name="ProfileNameMissing" xml:space="preserve"><value>Type a name for the profile first.</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>Saved the profile “{0}”.</value></data>
+  <data name="ProfileDeleted" xml:space="preserve"><value>Deleted the profile “{0}”.</value></data>
+  <data name="PrinterRemoved" xml:space="preserve"><value>Removed the Open-LeanPrint printer.</value></data>
+  <data name="PrinterNotRemoved" xml:space="preserve"><value>The printer was not removed.</value></data>
+  <data name="NothingListening" xml:space="preserve"><value>Nothing is listening for print jobs, so the printer cannot be created yet.</value></data>
+  <data name="CreatingPrinter" xml:space="preserve"><value>Creating the printer…</value></data>
+  <data name="PrinterReady" xml:space="preserve"><value>The Open-LeanPrint printer is ready - print to it from any application.</value></data>
+  <data name="PrinterNotCreated" xml:space="preserve"><value>The printer was not created. Administrator rights are needed for that one step.</value></data>
+  <data name="OfferPrinter" xml:space="preserve"><value>Open-LeanPrint can add its virtual printer now, so you can print into it from any application.
+
+Windows will ask for administrator rights once - creating a printer queue requires them.</value></data>
+  <data name="OfferPrinterTitle" xml:space="preserve"><value>Set up the virtual printer</value></data>
+  <data name="ChoosePrinter" xml:space="preserve"><value>Choose a printer first.</value></data>
+  <data name="PrintingTo" xml:space="preserve"><value>Printing to "{0}"…</value></data>
+  <data name="SidesUnsupported" xml:space="preserve"><value>This printer cannot print two-sided, so it went out single-sided.</value></data>
+  <data name="SidesSimplex" xml:space="preserve"><value>Single-sided.</value></data>
+  <data name="SidesLong" xml:space="preserve"><value>Two-sided, flipped on the long edge.</value></data>
+  <data name="SidesShort" xml:space="preserve"><value>Two-sided, flipped on the short edge.</value></data>
+  <data name="SidesPrinter" xml:space="preserve"><value>Sides left to the printer's own setting.</value></data>
+  <data name="Sent_One" xml:space="preserve"><value>Sent {0} sheet to "{1}" ({2}).</value></data>
+  <data name="Sent_Other" xml:space="preserve"><value>Sent {0} sheets to "{1}" ({2}).</value></data>
+  <data name="PrintFailedTitle" xml:space="preserve"><value>Printing failed</value></data>
+  <data name="SavePdfTitle" xml:space="preserve"><value>Save the imposed PDF</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved {0} ({1:N0} bytes).</value></data>
+  <data name="FileTagBooklet" xml:space="preserve"><value>booklet</value></data>
+  <data name="FileTagGrid" xml:space="preserve"><value>{0}x{1}up</value></data>
+  <data name="OnPaperBooklet" xml:space="preserve"><value>booklet on {0}</value></data>
+  <data name="OnPaperGrid" xml:space="preserve"><value>{0}×{1}-up on {2}</value></data>
+  <data name="SheetOf" xml:space="preserve"><value>Sheet {0} of {1}</value></data>
+  <data name="Jobs_One" xml:space="preserve"><value>{0} job</value></data>
+  <data name="Jobs_Other" xml:space="preserve"><value>{0} jobs</value></data>
+  <data name="Pages_One" xml:space="preserve"><value>{0} page</value></data>
+  <data name="Pages_Other" xml:space="preserve"><value>{0} pages</value></data>
+  <data name="Sheets_One" xml:space="preserve"><value>{0} sheet</value></data>
+  <data name="Sheets_Other" xml:space="preserve"><value>{0} sheets</value></data>
+  <data name="Printing" xml:space="preserve"><value>printing {0}</value></data>
+  <data name="Turned" xml:space="preserve"><value>{0} turned</value></data>
+  <data name="TrayShow" xml:space="preserve"><value>Show Open-LeanPrint</value></data>
+  <data name="TrayPopUp" xml:space="preserve"><value>Show the window when a job arrives</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="ErrorNoRoom" xml:space="preserve"><value>Margin and gutter leave no room for the pages on this sheet. Choose smaller values.</value></data>
+  <data name="ErrorNoPages" xml:space="preserve"><value>The page selection left no pages to print.</value></data>
+  <data name="ErrorEmptyPdf" xml:space="preserve"><value>The PDF contains no pages.</value></data>
+  <data name="ErrorPrinterGone" xml:space="preserve"><value>The printer is no longer installed. Choose another one.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>The file or folder was not found.</value></data>
+  <data name="ErrorAccessDenied" xml:space="preserve"><value>Access is denied. Check the permissions, or choose another folder.</value></data>
+  <data name="ErrorInUse" xml:space="preserve"><value>The file is open in another program. Close it there and try again.</value></data>
+  <data name="ErrorUnreadablePdf" xml:space="preserve"><value>This is not a PDF that can be read. It may be damaged or protected by a password.</value></data>
+  <data name="ErrorOther" xml:space="preserve"><value>Something went wrong: {0}</value></data>
+  <data name="GridBooklet" xml:space="preserve"><value>2-up</value></data>
+</root>

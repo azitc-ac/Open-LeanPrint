@@ -97,6 +97,19 @@ Apart from that one trust step there is nothing to configure, restart, or
 driver to approve. Already have PDFs? Drop them straight on the window instead.
 Once the Foundation certificate is in place, the trust step goes away for good.
 
+### Language
+
+The app speaks **English and German**. It follows the Windows display language;
+with any other language it is in English. There is nothing to set.
+
+The installer comes in both languages as separate files (`…-de.msi` is the
+German one); what it installs is the same.
+
+Another language is one file: copy `src/OpenLeanPrint.App/Localization/Strings.resx`
+to `Strings.<language>.resx`, translate the values, and add the language to
+`SatelliteResourceLanguages` in `OpenLeanPrint.App.csproj`. The tests check that
+no key and no placeholder is missing.
+
 ### Privacy
 
 Open-LeanPrint collects nothing and sends nothing — no telemetry, no update

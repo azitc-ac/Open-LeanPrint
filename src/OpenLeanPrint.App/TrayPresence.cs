@@ -1,4 +1,5 @@
 using System.Windows;
+using OpenLeanPrint.App.Localization;
 using Drawing = System.Drawing;
 using WinForms = System.Windows.Forms;
 
@@ -23,22 +24,22 @@ internal sealed class TrayPresence : IDisposable
 
     public TrayPresence()
     {
-        var showItem = new WinForms.ToolStripMenuItem("Show Open-LeanPrint");
+        var showItem = new WinForms.ToolStripMenuItem(Strings.Get("TrayShow"));
         showItem.Click += (_, _) => ShowRequested?.Invoke(this, EventArgs.Empty);
 
-        _collectItem = new WinForms.ToolStripMenuItem("Collect captured jobs") { CheckOnClick = true };
+        _collectItem = new WinForms.ToolStripMenuItem(Strings.Get("Collect")) { CheckOnClick = true };
         _collectItem.CheckedChanged += (_, _) =>
         {
             if (!_suppressCollectEvent) CollectingChanged?.Invoke(this, _collectItem.Checked);
         };
 
-        _popUpItem = new WinForms.ToolStripMenuItem("Show the window when a job arrives") { CheckOnClick = true };
+        _popUpItem = new WinForms.ToolStripMenuItem(Strings.Get("TrayPopUp")) { CheckOnClick = true };
         _popUpItem.CheckedChanged += (_, _) =>
         {
             if (!_suppressPopUpEvent) ShowOnCaptureChanged?.Invoke(this, _popUpItem.Checked);
         };
 
-        var exitItem = new WinForms.ToolStripMenuItem("Exit");
+        var exitItem = new WinForms.ToolStripMenuItem(Strings.Get("TrayExit"));
         exitItem.Click += (_, _) => ExitRequested?.Invoke(this, EventArgs.Empty);
 
         var menu = new WinForms.ContextMenuStrip();

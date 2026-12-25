@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddPdfs" xml:space="preserve"><value>PDFs hinzufügen…</value></data>
+  <data name="Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Collect" xml:space="preserve"><value>Aus anderen Programmen übernehmen</value></data>
+  <data name="CollectTip" xml:space="preserve"><value>Was in anderen Programmen auf „Open-LeanPrint“ gedruckt wird, erscheint hier in der Liste.</value></data>
+  <data name="SetupPrinter" xml:space="preserve"><value>Drucker „Open-LeanPrint“ einrichten…</value></data>
+  <data name="RemovePrinter" xml:space="preserve"><value>Drucker „Open-LeanPrint“ entfernen</value></data>
+  <data name="SetupPrinterTip" xml:space="preserve"><value>Legt in Windows den Drucker „Open-LeanPrint“ an. Was darauf gedruckt wird, landet hier statt auf Papier. Windows fragt dafür einmal nach Administratorrechten.</value></data>
+  <data name="Layout" xml:space="preserve"><value>Aufteilung</value></data>
+  <data name="LayoutTip" xml:space="preserve"><value>Wie viele Seiten auf ein Blatt kommen. Die Schaltflächen sind die üblichen Aufteilungen; sie füllen das Feld „Zeilen x Spalten“ aus.</value></data>
+  <data name="OneUp" xml:space="preserve"><value>1 Seite</value></data>
+  <data name="TwoUp" xml:space="preserve"><value>2 Seiten</value></data>
+  <data name="TwoUpTip" xml:space="preserve"><value>Zwei Seiten je Blatt, übereinander und quer gedreht, so ist das Blatt gefüllt. Für zwei Seiten aufrecht nebeneinander bei „Zeilen x Spalten“ 1x2 eingeben.</value></data>
+  <data name="FourUp" xml:space="preserve"><value>4 Seiten</value></data>
+  <data name="NineUp" xml:space="preserve"><value>9 Seiten</value></data>
+  <data name="Booklet" xml:space="preserve"><value>Broschüre</value></data>
+  <data name="Grid" xml:space="preserve"><value>Zeilen x Spalten</value></data>
+  <data name="GridTip" xml:space="preserve"><value>Wie die Seiten auf dem Blatt angeordnet sind: 2x2 heißt zwei Zeilen und zwei Spalten, also vier Seiten. Hier lässt sich eingeben, was die Schaltflächen nicht bieten, zum Beispiel 2x3, 1x4 oder nur eine Anzahl wie 6.</value></data>
+  <data name="Paper" xml:space="preserve"><value>Papier</value></data>
+  <data name="Margin" xml:space="preserve"><value>Rand außen</value></data>
+  <data name="MarginTip" xml:space="preserve"><value>Der leere Rand um das ganze Blatt. Mindestens 10 mm lassen, wenn die Blätter geheftet oder gelocht werden sollen.</value></data>
+  <data name="Gutter" xml:space="preserve"><value>Seitenabstand</value></data>
+  <data name="GutterTip" xml:space="preserve"><value>Der freie Platz zwischen den Seiten auf einem Blatt. Bei nur einer Seite je Blatt hat er keine Wirkung.</value></data>
+  <data name="PageBorders" xml:space="preserve"><value>Rahmen um die Seiten</value></data>
+  <data name="PageBordersTip" xml:space="preserve"><value>Zeichnet einen dünnen Rahmen um jede Seite. Ohne Rahmen wirken vier Seiten auf einem Blatt leicht wie eine einzige, überladene Seite.</value></data>
+  <data name="Watermark" xml:space="preserve"><value>Wasserzeichen</value></data>
+  <data name="WatermarkTip" xml:space="preserve"><value>Text, der schräg über jedes Blatt gedruckt wird, zum Beispiel ENTWURF. Leer heißt: kein Wasserzeichen.</value></data>
+  <data name="Profile" xml:space="preserve"><value>Gespeicherte Einstellungen</value></data>
+  <data name="ProfileTip" xml:space="preserve"><value>Gespeicherte Einstellungen auswählen. Oder einen Namen eintippen und auf „Merken“ klicken, um die jetzigen Einstellungen später wieder zu benutzen.</value></data>
+  <data name="Save" xml:space="preserve"><value>Merken</value></data>
+  <data name="DeleteProfileTip" xml:space="preserve"><value>Diese gespeicherten Einstellungen löschen</value></data>
+  <data name="PrintClose" xml:space="preserve"><value>Drucken und schließen</value></data>
+  <data name="PrintCloseTip" xml:space="preserve"><value>Druckt, leert die Liste und schließt das Fenster. Der übliche Abschluss: Was gedruckt ist, ist erledigt.</value></data>
+  <data name="Print" xml:space="preserve"><value>Drucken</value></data>
+  <data name="PrintTip" xml:space="preserve"><value>Druckt und lässt alles, wie es ist – für ein zweites Exemplar oder einen anderen Drucker.</value></data>
+  <data name="SidesTip" xml:space="preserve"><value>„Beidseitig (normal)“ passt für fast alles: Das Blatt wird über die lange Kante gewendet, wie in einem Buch. Für Broschüren „Beidseitig (Broschüre)“ wählen: Gewendet wird über die kurze Kante, sonst steht jede zweite Seite auf dem Kopf. Was der Drucker wirklich gemacht hat, steht nach dem Drucken unten links.</value></data>
+  <data name="Sides" xml:space="preserve"><value>Druckart</value></data>
+  <data name="Printer" xml:space="preserve"><value>Drucker</value></data>
+  <data name="SavePdf" xml:space="preserve"><value>Als PDF speichern…</value></data>
+  <data name="NoJobs" xml:space="preserve"><value>Noch keine Dokumente.</value></data>
+  <data name="JobPool" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="JobPoolHint" xml:space="preserve"><value>Die Dokumente werden in dieser Reihenfolge gedruckt und teilen sich die Blätter. Mit ↑ ↓ die Reihenfolge ändern. Ein Dokument anklicken, um nur bestimmte Seiten daraus zu drucken.</value></data>
+  <data name="Pages" xml:space="preserve"><value>Seiten</value></data>
+  <data name="PagesTip" xml:space="preserve"><value>Welche Seiten des ausgewählten Dokuments gedruckt werden, zum Beispiel 1-4,7 oder 3- (ab Seite 3). Leer heißt: alle.</value></data>
+  <data name="MoveUpTip" xml:space="preserve"><value>Dokument nach oben</value></data>
+  <data name="MoveDownTip" xml:space="preserve"><value>Dokument nach unten</value></data>
+  <data name="Clear" xml:space="preserve"><value>Leeren</value></data>
+  <data name="RemoveFromPool" xml:space="preserve"><value>Aus der Liste entfernen</value></data>
+  <data name="PrintAllPages" xml:space="preserve"><value>Alle Seiten dieses Dokuments drucken</value></data>
+  <data name="EmptyPool" xml:space="preserve"><value>Liste leeren</value></data>
+  <data name="EmptyPoolHint" xml:space="preserve"><value>PDF-Dateien hierher ziehen oder „PDFs hinzufügen“ anklicken.
+
+Oder „Aus anderen Programmen übernehmen“ einschalten und zum Beispiel in Word auf dem Drucker „Open-LeanPrint“ drucken.</value></data>
+  <data name="PreviewHint" xml:space="preserve"><value>Hier erscheint das fertige Blatt.</value></data>
+  <data name="PreviewTip" xml:space="preserve"><value>Rechtsklick auf eine Seite in der Vorschau, um sie zu entfernen oder zu drehen.</value></data>
+  <data name="DuplexDefault" xml:space="preserve"><value>Wie am Drucker eingestellt</value></data>
+  <data name="DuplexSimplex" xml:space="preserve"><value>Einseitig</value></data>
+  <data name="DuplexLong" xml:space="preserve"><value>Beidseitig (normal)</value></data>
+  <data name="DuplexShort" xml:space="preserve"><value>Beidseitig (Broschüre)</value></data>
+  <data name="RunningElevated" xml:space="preserve"><value>Das Programm läuft als Administrator. Das ist nicht nötig – bitte schließen und normal starten.</value></data>
+  <data name="StillCollectingTitle" xml:space="preserve"><value>Open-LeanPrint läuft weiter</value></data>
+  <data name="StillCollecting" xml:space="preserve"><value>Die Liste ist leer. Neue Dokumente aus anderen Programmen werden weiter übernommen. Ein Doppelklick auf das Symbol neben der Uhr öffnet das Fenster wieder.</value></data>
+  <data name="CannotWatch" xml:space="preserve"><value>{0} kann nicht überwacht werden: {1}</value></data>
+  <data name="Listening" xml:space="preserve"><value>Bereit: Dokumente aus anderen Programmen werden übernommen (Port {0}).</value></data>
+  <data name="CollectingFromService" xml:space="preserve"><value>Bereit: Dokumente aus anderen Programmen werden übernommen.</value></data>
+  <data name="PortInUse" xml:space="preserve"><value>Port {0} wird von einem anderen Programm benutzt. Übernommen wird nur, was im Ordner für Druckaufträge ankommt.</value></data>
+  <data name="OlderJobsLeft" xml:space="preserve"><value>{0} ältere Dokumente liegen noch im Ordner.</value></data>
+  <data name="JobCollectedTitle" xml:space="preserve"><value>Neues Dokument</value></data>
+  <data name="AddPdfsTitle" xml:space="preserve"><value>PDFs hinzufügen</value></data>
+  <data name="FilterPdfAll" xml:space="preserve"><value>PDF-Dokumente (*.pdf)|*.pdf|Alle Dateien (*.*)|*.*</value></data>
+  <data name="FilterPdf" xml:space="preserve"><value>PDF-Dokumente (*.pdf)|*.pdf</value></data>
+  <data name="AddFailedTitle" xml:space="preserve"><value>Nicht alle Dateien konnten hinzugefügt werden</value></data>
+  <data name="Imposing" xml:space="preserve"><value>Blätter werden zusammengestellt…</value></data>
+  <data name="RemovePage" xml:space="preserve"><value>Seite {0} von {1} entfernen</value></data>
+  <data name="TurnPage" xml:space="preserve"><value>Seite {0} um 90° drehen</value></data>
+  <data name="StraightenPage" xml:space="preserve"><value>Seite {0} wieder aufrecht stellen</value></data>
+  <data name="RestorePages" xml:space="preserve"><value>Alle Seiten von {0} wiederherstellen</value></data>
+  <data name="LastPage" xml:space="preserve"><value>Das ist die letzte Seite. Stattdessen bitte das ganze Dokument entfernen.</value></data>
+  <data name="ProfileNameMissing" xml:space="preserve"><value>Bitte zuerst einen Namen für die Einstellungen eintippen.</value></data>
+  <data name="ProfileSaved" xml:space="preserve"><value>Einstellungen „{0}“ gespeichert.</value></data>
+  <data name="ProfileDeleted" xml:space="preserve"><value>Einstellungen „{0}“ gelöscht.</value></data>
+  <data name="PrinterRemoved" xml:space="preserve"><value>Der Drucker Open-LeanPrint wurde entfernt.</value></data>
+  <data name="PrinterNotRemoved" xml:space="preserve"><value>Der Drucker wurde nicht entfernt.</value></data>
+  <data name="NothingListening" xml:space="preserve"><value>Open-LeanPrint nimmt gerade keine Dokumente aus anderen Programmen an, deshalb lässt sich der Drucker noch nicht einrichten. Bitte das Programm neu starten und es noch einmal versuchen.</value></data>
+  <data name="CreatingPrinter" xml:space="preserve"><value>Der Drucker wird angelegt…</value></data>
+  <data name="PrinterReady" xml:space="preserve"><value>Der Drucker Open-LeanPrint ist bereit. In jedem Programm kann jetzt darauf gedruckt werden.</value></data>
+  <data name="PrinterNotCreated" xml:space="preserve"><value>Der Drucker wurde nicht angelegt. Für diesen einen Schritt sind Administratorrechte nötig.</value></data>
+  <data name="OfferPrinter" xml:space="preserve"><value>Soll Open-LeanPrint in Windows als Drucker eingerichtet werden?
+
+Dann lässt sich zum Beispiel aus Word direkt hierher drucken: einfach im Druckfenster „Open-LeanPrint“ auswählen. Ohne den Drucker lassen sich nur PDF-Dateien öffnen.
+
+Bei „Ja“ fragt Windows einmal nach Administratorrechten. Einrichten lässt er sich auch später noch.</value></data>
+  <data name="OfferPrinterTitle" xml:space="preserve"><value>Drucker „Open-LeanPrint“ einrichten</value></data>
+  <data name="ChoosePrinter" xml:space="preserve"><value>Bitte zuerst einen Drucker auswählen.</value></data>
+  <data name="PrintingTo" xml:space="preserve"><value>Druck auf „{0}“ läuft…</value></data>
+  <data name="SidesUnsupported" xml:space="preserve"><value>Dieser Drucker kann nicht beidseitig drucken, deshalb wurde einseitig gedruckt.</value></data>
+  <data name="SidesSimplex" xml:space="preserve"><value>Einseitig.</value></data>
+  <data name="SidesLong" xml:space="preserve"><value>Beidseitig, über die lange Kante gewendet.</value></data>
+  <data name="SidesShort" xml:space="preserve"><value>Beidseitig, über die kurze Kante gewendet.</value></data>
+  <data name="SidesPrinter" xml:space="preserve"><value>Ein- oder beidseitig entscheidet die Einstellung des Druckers.</value></data>
+  <data name="Sent_One" xml:space="preserve"><value>{0} Blattseite an „{1}“ gesendet ({2}).</value></data>
+  <data name="Sent_Other" xml:space="preserve"><value>{0} Blattseiten an „{1}“ gesendet ({2}).</value></data>
+  <data name="PrintFailedTitle" xml:space="preserve"><value>Drucken fehlgeschlagen</value></data>
+  <data name="SavePdfTitle" xml:space="preserve"><value>Fertige Blätter als PDF speichern</value></data>
+  <data name="Saved" xml:space="preserve"><value>{0} gespeichert ({1:N0} Byte).</value></data>
+  <data name="FileTagBooklet" xml:space="preserve"><value>broschuere</value></data>
+  <data name="FileTagGrid" xml:space="preserve"><value>{0}x{1}</value></data>
+  <data name="OnPaperBooklet" xml:space="preserve"><value>Broschüre auf {0}</value></data>
+  <data name="OnPaperGrid" xml:space="preserve"><value>{0}x{1} auf {2}</value></data>
+  <data name="SheetOf" xml:space="preserve"><value>Blattseite {0} von {1}</value></data>
+  <data name="Jobs_One" xml:space="preserve"><value>{0} Dokument</value></data>
+  <data name="Jobs_Other" xml:space="preserve"><value>{0} Dokumente</value></data>
+  <data name="Pages_One" xml:space="preserve"><value>{0} Seite</value></data>
+  <data name="Pages_Other" xml:space="preserve"><value>{0} Seiten</value></data>
+  <data name="Sheets_One" xml:space="preserve"><value>{0} Blattseite</value></data>
+  <data name="Sheets_Other" xml:space="preserve"><value>{0} Blattseiten</value></data>
+  <data name="Printing" xml:space="preserve"><value>gedruckt: Seite {0}</value></data>
+  <data name="Turned" xml:space="preserve"><value>{0} gedreht</value></data>
+  <data name="TrayShow" xml:space="preserve"><value>Open-LeanPrint anzeigen</value></data>
+  <data name="TrayPopUp" xml:space="preserve"><value>Fenster bei neuem Dokument öffnen</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="ErrorNoRoom" xml:space="preserve"><value>Rand und Seitenabstand lassen auf dem Blatt keinen Platz für die Seiten. Bitte kleinere Werte eingeben.</value></data>
+  <data name="ErrorNoPages" xml:space="preserve"><value>Mit dieser Seitenauswahl bleibt nichts zu drucken übrig.</value></data>
+  <data name="ErrorEmptyPdf" xml:space="preserve"><value>Das PDF enthält keine Seiten.</value></data>
+  <data name="ErrorPrinterGone" xml:space="preserve"><value>Der Drucker ist nicht mehr vorhanden. Bitte einen anderen auswählen.</value></data>
+  <data name="ErrorNotFound" xml:space="preserve"><value>Die Datei oder der Ordner wurde nicht gefunden.</value></data>
+  <data name="ErrorAccessDenied" xml:space="preserve"><value>Der Zugriff wurde verweigert. Bitte die Berechtigungen prüfen oder einen anderen Ordner wählen.</value></data>
+  <data name="ErrorInUse" xml:space="preserve"><value>Die Datei ist in einem anderen Programm geöffnet. Bitte dort schließen und noch einmal versuchen.</value></data>
+  <data name="ErrorUnreadablePdf" xml:space="preserve"><value>Diese Datei lässt sich nicht als PDF lesen. Vielleicht ist sie beschädigt, mit einem Kennwort geschützt oder gar kein PDF.</value></data>
+  <data name="ErrorOther" xml:space="preserve"><value>Etwas hat nicht geklappt: {0}</value></data>
+  <data name="GridBooklet" xml:space="preserve"><value>1x2</value></data>
+</root>
