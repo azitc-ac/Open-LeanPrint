@@ -76,26 +76,16 @@ Plus:
 
 ## Getting started
 
-Current releases are signed with a self-signed certificate (the publicly trusted
-one is still being arranged), so there is a one-time trust step before the
-installer will run:
-
-1. **Trust the signer, once per machine.** From the [latest release](https://github.com/azitc-ac/Open-LeanPrint/releases/latest),
-   download both the installer and `Open-LeanPrint-signing-certificate.cer`. Open
-   an **Administrator** PowerShell, change to the folder you downloaded them to
-   (for example `cd $HOME\Downloads`), then run:
-   ```powershell
-   Import-Certificate -FilePath Open-LeanPrint-signing-certificate.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-   ```
-   Now run the installer. Without the trust step, Windows reports an untrusted
-   publisher and refuses it — that is the expected behaviour for a self-signed
-   certificate, not a fault.
+1. **Install it.** Download the installer for your machine from the
+   [latest release](https://github.com/azitc-ac/Open-LeanPrint/releases/latest)
+   and run it: `win-x64` for Intel and AMD, `win-arm64` for Windows on ARM, with
+   `-de` for a German installer. It is not signed yet, so Windows warns about an
+   unknown publisher; **More info → Run anyway** continues.
 2. **Use it.** Print something — anything — to **Open-LeanPrint**. The window
    comes up with it; pick a layout and press **Print and close**.
 
-Apart from that one trust step there is nothing to configure, restart, or
-driver to approve. Already have PDFs? Drop them straight on the window instead.
-Once the Foundation certificate is in place, the trust step goes away for good.
+There is nothing else to configure, restart, or driver to approve. Already have
+PDFs? Drop them straight on the window instead.
 
 ### Language
 
@@ -118,18 +108,13 @@ check, no server. It does handle your documents, because that is what it is for:
 
 ### Code signing
 
-Free code signing is provided by [SignPath.io](https://signpath.io/), with a
-certificate from the [SignPath Foundation](https://signpath.org/). The installers
-are built by [a GitHub Actions workflow](.github/workflows/release.yml) from the
-tagged commit and signed from there, so a package can be traced back to the
-source it came from.
+The installers are built by [a GitHub Actions workflow](.github/workflows/release.yml),
+so a package can be traced back to the source it came from. Since 0.5.0 they are
+**not signed**; up to 0.4.2 they carried a self-signed certificate that Windows
+did not recognise without importing it first.
 
-> **While that certificate is being arranged**, releases carry a self-signed one
-> instead. Windows will not recognise it until you say it should — the one-time
-> trust step under [Getting started](#getting-started) above is the command that
-> does it. A self-signed certificate establishes that the files came from the
-> same place, not who that place is; the point of the Foundation certificate is
-> to remove that step.
+A certificate from the [SignPath Foundation](https://signpath.org/), with free
+code signing by [SignPath.io](https://signpath.io/), is still being arranged.
 
 Running from source instead:
 

@@ -4,7 +4,7 @@ All notable changes to Open-LeanPrint. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] — 2026-12-25
 
 ### Added
 
@@ -22,6 +22,7 @@ All notable changes to Open-LeanPrint. The format follows
   margin, gutter, borders, watermark and profiles are behind **More settings**.
   The app remembers whether they are open, and opens them when one of them is
   the reason there is no sheet.
+- The installers are not signed for now, and there is one per language.
 - Deleting a saved profile asks first.
 - Labels stay with their box when the toolbar wraps.
 - The status counts sheets of paper when the sides are chosen in the app, and

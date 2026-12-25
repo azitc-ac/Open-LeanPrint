@@ -17,8 +17,7 @@ name: Release
 # The packages built here are deliberately NOT signed. That is the shape
 # SignPath expects: the build produces an unsigned artifact, the signing request
 # goes out from this workflow, and the signed package comes back. Until the
-# certificate exists, releases are still signed locally with
-# scripts/Build-Installer.ps1 -CertificateSubject "...".
+# certificate exists, releases go out unsigned.
 
 on:
   push:
@@ -29,12 +28,13 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.runtime }}
+    name: ${{ matrix.runtime }} ${{ matrix.culture }}
     runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
         runtime: [win-arm64, win-x64]
+        culture: [en-US, de-DE]
 
     steps:
       - uses: actions/checkout@v7
@@ -48,11 +48,11 @@ jobs:
       # runner is x64, so the arm64 package is cross-built - which is fine for
       # packaging but means the tests run against the runner's own runtime.
       - name: Test
-        if: matrix.runtime == 'win-x64'
-        run: dotnet test OpenLeanPrint.sln --configuration Release
+        if: matrix.runtime == 'win-x64' && matrix.culture == 'en-US'
+        run: dotnet test OpenLeanPrint.Windows.sln --configuration Release
 
       - name: Build the installer
-        run: ./scripts/Build-Installer.ps1 -Runtime ${{ matrix.runtime }}
+        run: ./scripts/Build-Installer.ps1 -Runtime ${{ matrix.runtime }} -Culture ${{ matrix.culture }}
         shell: pwsh
 
       - name: Name it after the version it carries
@@ -60,8 +60,9 @@ jobs:
         shell: pwsh
         run: |
           $version = ([xml](Get-Content Directory.Build.props)).Project.PropertyGroup.Version
-          $source = "dist/Open-LeanPrint-${{ matrix.runtime }}.msi"
-          $named = "dist/Open-LeanPrint-$version-${{ matrix.runtime }}.msi"
+          $suffix = if ("${{ matrix.culture }}" -eq "de-DE") { "-de" } else { "" }
+          $source = "dist/Open-LeanPrint-${{ matrix.runtime }}$suffix.msi"
+          $named = "dist/Open-LeanPrint-$version-${{ matrix.runtime }}$suffix.msi"
           Move-Item $source $named -Force
           "version=$version" >> $env:GITHUB_OUTPUT
           "path=$named" >> $env:GITHUB_OUTPUT
@@ -75,7 +76,7 @@ jobs:
       - name: Upload the package
         uses: actions/upload-artifact@v5
         with:
-          name: installer-${{ matrix.runtime }}
+          name: installer-${{ matrix.runtime }}${{ matrix.culture == 'de-DE' && '-de' || '' }}
           path: ${{ steps.package.outputs.path }}
           if-no-files-found: error
 
@@ -90,15 +91,7 @@ jobs:
       # this workflow has to change - which is the point of building unsigned.
       # ---------------------------------------------------------------------
 
-# Nothing is attached to the release yet, and that is deliberate: attaching
-# these packages would replace the signed ones on the release with unsigned
-# ones, which Windows would refuse to vouch for.
-#
-# Unsigned is right for the build and wrong for the release, and until SignPath
-# closes that gap the two cannot be the same file. So releases are still built
-# and signed locally with scripts/Build-Installer.ps1 and attached by hand, and
-# what this workflow produces is the artifacts above - which is what SignPath
-# will read from.
-#
-# When the certificate arrives, both halves come back together: the signing step
-# in the build job, and an attach job downstream of it.
+# Nothing is attached to the release automatically yet. Until SignPath provides
+# the certificate, releases carry the unsigned packages from the artifacts above,
+# attached by hand. When it arrives, the signing step goes into the build job and
+# an attach job downstream of it.
