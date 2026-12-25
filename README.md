@@ -76,14 +76,26 @@ Plus:
 
 ## Getting started
 
-1. Download the installer from the [latest release](https://github.com/azitc-ac/Open-LeanPrint/releases/latest)
-   and run it.
-2. Print something — anything — to **Open-LeanPrint**.
-3. The window comes up with it. Pick a layout, press **Print and close**.
+Current releases are signed with a self-signed certificate (the publicly trusted
+one is still being arranged), so there is a one-time trust step before the
+installer will run:
 
-That is the whole setup. No driver to approve, no configuration, no restart.
+1. **Trust the signer, once per machine.** From the [latest release](https://github.com/azitc-ac/Open-LeanPrint/releases/latest),
+   download both the installer and `Open-LeanPrint-signing-certificate.cer`. Open
+   an **Administrator** PowerShell, change to the folder you downloaded them to
+   (for example `cd $HOME\Downloads`), then run:
+   ```powershell
+   Import-Certificate -FilePath Open-LeanPrint-signing-certificate.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+   ```
+   Now run the installer. Without the trust step, Windows reports an untrusted
+   publisher and refuses it — that is the expected behaviour for a self-signed
+   certificate, not a fault.
+2. **Use it.** Print something — anything — to **Open-LeanPrint**. The window
+   comes up with it; pick a layout and press **Print and close**.
 
-Already have PDFs? Drop them straight on the window instead.
+Apart from that one trust step there is nothing to configure, restart, or
+driver to approve. Already have PDFs? Drop them straight on the window instead.
+Once the Foundation certificate is in place, the trust step goes away for good.
 
 ### Privacy
 
@@ -100,10 +112,11 @@ tagged commit and signed from there, so a package can be traced back to the
 source it came from.
 
 > **While that certificate is being arranged**, releases carry a self-signed one
-> instead. Windows will not recognise it until you say it should — the release
-> notes explain the one command that does it. A self-signed certificate
-> establishes that the files came from the same place, not who that place is;
-> the point of the Foundation certificate is to remove that step.
+> instead. Windows will not recognise it until you say it should — the one-time
+> trust step under [Getting started](#getting-started) above is the command that
+> does it. A self-signed certificate establishes that the files came from the
+> same place, not who that place is; the point of the Foundation certificate is
+> to remove that step.
 
 Running from source instead:
 
